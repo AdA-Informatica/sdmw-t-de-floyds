@@ -15,16 +15,15 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            app:cardCornerRadius="15dp"
+            app:cardCornerRadius="20dp"
             android:backgroundTint="#08160F"
             android:layout_marginBottom="15dp">
 
         <ImageView
-                android:layout_width="75dp"
-                android:layout_height="75dp"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
                 app:srcCompat="@drawable/wave_emoji"
-
-                android:padding="10dp" />
+                android:padding="15dp" />
     </androidx.cardview.widget.CardView>
 
     <LinearLayout
@@ -76,7 +75,9 @@
                 android:hint="@string/register_page_form_name_hint"
                 android:textColorHint="#8A8A8A"
                 android:padding="15dp"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:fontFamily="@font/inter_medium"
+                android:textColor="#fff" />
     </LinearLayout>
 
     <LinearLayout
@@ -103,7 +104,10 @@
                 android:hint="@string/register_page_form_username_hint"
                 android:textColorHint="#8A8A8A"
                 android:padding="15dp"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:fontFamily="@font/inter_medium"
+                android:textAllCaps="false"
+                android:textColor="#fff" />
     </LinearLayout>
 
     <LinearLayout
@@ -130,7 +134,9 @@
                 android:hint="@string/register_page_form_password_hint"
                 android:textColorHint="#8A8A8A"
                 android:padding="15dp"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:fontFamily="@font/inter_medium"
+                android:textColor="#fff" />
 
     </LinearLayout>
 
@@ -141,6 +147,28 @@
             android:id="@+id/btn_register_page_submit_button"
             android:background="@drawable/button_style"
             android:textColor="#fff"
-            android:textAllCaps="false" />
+            android:textAllCaps="false"
+            android:layout_marginBottom="15dp" />
+
+    <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:id="@+id/ll_register_page_login_redirect_button">
+
+        <TextView
+                android:text="@string/register_page_form_login_redirect_first_part"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#8A8A8A"
+                android:layout_marginEnd="5dp" />
+
+        <TextView
+                android:text="@string/register_page_form_login_redirect_second_part"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#238F63" />
+    </LinearLayout>
 
 </LinearLayout>

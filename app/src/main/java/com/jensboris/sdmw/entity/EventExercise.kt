@@ -9,4 +9,3 @@ data class EventExercise(
     val time: LocalTime,
     val eventId: Int,
 )
-

@@ -1,7 +1,5 @@
 -- Database set-up:
-DROP DATABASE IF EXISTS sdmw_app;
-CREATE DATABASE sdmw_app;
-USE sdmw_app;
+USE sdmw_de_floyds_bp3;
 
 -- Tables:
 CREATE TABLE account (

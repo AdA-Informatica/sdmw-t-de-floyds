@@ -70,6 +70,7 @@
                 android:layout_height="wrap_content"
                 android:inputType="text"
                 android:ems="10"
+                android:maxLength="30"
                 android:id="@+id/et_register_page_form_name"
                 android:background="@drawable/form_input_field"
                 android:hint="@string/register_page_form_name_hint"
@@ -78,6 +79,16 @@
                 android:textSize="16sp"
                 android:fontFamily="@font/inter_medium"
                 android:textColor="#fff" />
+
+        <TextView
+                android:text="@string/register_page_form_error_empty_field_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/tv_register_page_form_name_error_text"
+                android:textColor="#DE1616"
+                android:layout_marginTop="5dp"
+                android:fontFamily="@font/inter_medium"
+                android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
@@ -99,6 +110,7 @@
                 android:layout_height="wrap_content"
                 android:inputType="text"
                 android:ems="10"
+                android:maxLength="30"
                 android:id="@+id/et_register_page_form_username"
                 android:background="@drawable/form_input_field"
                 android:hint="@string/register_page_form_username_hint"
@@ -108,6 +120,16 @@
                 android:fontFamily="@font/inter_medium"
                 android:textAllCaps="false"
                 android:textColor="#fff" />
+
+        <TextView
+                android:text="@string/register_page_form_error_empty_field_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/tv_register_page_form_username_error_text"
+                android:textColor="#DE1616"
+                android:layout_marginTop="5dp"
+                android:fontFamily="@font/inter_medium"
+                android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
@@ -127,7 +149,8 @@
         <EditText
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="text"
+                android:inputType="textPassword"
+                android:maxLength="30"
                 android:ems="10"
                 android:id="@+id/et_register_page_form_password"
                 android:background="@drawable/form_input_field"
@@ -137,6 +160,16 @@
                 android:textSize="16sp"
                 android:fontFamily="@font/inter_medium"
                 android:textColor="#fff" />
+
+        <TextView
+                android:text="@string/register_page_form_error_empty_field_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/tv_register_page_form_password_error_text"
+                android:textColor="#DE1616"
+                android:layout_marginTop="5dp"
+                android:fontFamily="@font/inter_medium"
+                android:visibility="gone" />
 
     </LinearLayout>
 

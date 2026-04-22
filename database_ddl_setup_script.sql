@@ -1,14 +1,13 @@
 -- Database set-up:
-DROP DATABASE IF EXISTS sdmw_app;
-CREATE DATABASE sdmw_app;
-USE sdmw_app;
+USE sdmw_de_floyds_bp3;
 
 -- Tables:
 CREATE TABLE account (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(30) NOT NULL,
     username VARCHAR(30) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL
+    password VARCHAR(255) NOT NULL,
+    role ENUM('USER', 'MONITOR', 'COMMUNE') NOT NULL
 );
 
 CREATE TABLE event (

@@ -1,6 +1,6 @@
 <resources>
 
-    <!--login-->
+    <!-- Registration page -->
     <string name="app_name">SDMW</string>
     <string name="register_page_heading_header">Account aanmaken</string>
     <string name="register_page_heading_subheading">Word onderdeel van de community</string>
@@ -13,11 +13,15 @@
     <string name="register_page_form_submit_button">Account aanmaken</string>
     <string name="register_page_form_login_redirect_first_part">Heb je al een account?</string>
     <string name="register_page_form_login_redirect_second_part">Inloggen</string>
+    <string name="register_page_form_error_empty_field_message">*Dit veld is verplicht*</string>
+    <string name="register_page_form_error_taken_username_message">*Deze gebruikersnaam is in gebruik*</string>
+    <string name="register_page_form_error_invalid_password_message">*Wachtwoord moet minimaal 8 tekens bevatten*</string>
 
-    <!--homepage-->
+    <!-- SDMW Information page -->
     <string name="home_page_hero_title">Sport en Defensie\nMaken Weerbaar</string>
     <string name="home_page_hero_description">Sport en Defensie Maken Weerbaar versterkt de fysieke, mentale en maatschappelijke weerbaarheid van jongeren.</string>
     <string name="home_page_events_title">Events in jouw buurt:</string>
     <string name="home_page_events_description">Bekijk het eventoverzicht en filter op jouw gemeente om te zien welke activiteiten er bij jou in de buurt zijn.</string>
     <string name="home_page_events_button">Zie overzicht</string>
+
 </resources>

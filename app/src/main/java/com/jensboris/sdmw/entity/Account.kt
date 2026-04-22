@@ -5,5 +5,6 @@ data class Account(
     val name: String,
     val username: String,
     val password: String,
+    val role: AccountRole = AccountRole.USER
 )
 

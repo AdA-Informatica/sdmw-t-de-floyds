@@ -17,6 +17,19 @@
     <string name="register_page_form_error_taken_username_message">*Deze gebruikersnaam is in gebruik*</string>
     <string name="register_page_form_error_invalid_password_message">*Wachtwoord moet minimaal 8 tekens bevatten*</string>
 
+    <!-- Login page -->
+    <string name="login_page_heading_header">Welkom terug</string>
+    <string name="login_page_heading_subheading">Log in op je account</string>
+    <string name="login_page_form_username_label">Gebruikersnaam</string>
+    <string name="login_page_form_username_hint">Je gebruikersnaam</string>
+    <string name="login_page_form_password_label">Wachtwoord</string>
+    <string name="login_page_form_password_hint">••••••••••••</string>
+    <string name="login_page_form_submit_button">Inloggen</string>
+    <string name="login_page_form_register_redirect_first_part">Nog geen account?</string>
+    <string name="login_page_form_register_redirect_second_part">Account aanmaken</string>
+    <string name="login_page_form_error_empty_field_message">*Dit veld is verplicht*</string>
+    <string name="login_page_form_error_incorrect_login">*Ongeldige inloggegevens*</string>
+
     <!-- SDMW Information page -->
     <string name="home_page_hero_title">Sport en Defensie\nMaken Weerbaar</string>
     <string name="home_page_hero_description">Sport en Defensie Maken Weerbaar versterkt de fysieke, mentale en maatschappelijke weerbaarheid van jongeren.</string>

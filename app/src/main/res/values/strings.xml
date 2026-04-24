@@ -37,4 +37,9 @@
     <string name="home_page_events_description">Bekijk het eventoverzicht en filter op jouw gemeente om te zien welke activiteiten er bij jou in de buurt zijn.</string>
     <string name="home_page_events_button">Zie overzicht</string>
 
+    <!-- Events page -->
+    <string name="events_page_heading_header">Events</string>
+    <string name="events_page_heading_subheading">Ontdek events bij jou in de buurt</string>
+    <string name="events_page_search_hint">Zoek op titel of gemeente…</string>
+
 </resources>

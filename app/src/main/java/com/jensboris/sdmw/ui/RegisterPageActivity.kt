@@ -52,6 +52,7 @@ class RegisterPageActivity : AppCompatActivity() {
         // Navigeren naar login pagina wanneer de gebruiker op de login redirect text klikt.
         loginRedirectText.setOnClickListener {
             startActivity(Intent(this, LoginPageActivity::class.java))
+            finish()
         }
     }
 

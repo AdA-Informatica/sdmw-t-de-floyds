@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import com.jensboris.sdmw.R
 import com.jensboris.sdmw.dao.AccountDao
 import com.jensboris.sdmw.entity.Account
+import com.jensboris.sdmw.service.SessionManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -88,7 +89,12 @@ class LoginPageActivity : AppCompatActivity() {
                 return@launch
             }
 
-            // TODO: Login
+            // De account opslaan in de session manager, zodat deze in de rest van de app gebruikt kan worden.
+            SessionManager.loggedInAccount = foundAccount
+
+            // Navigeren naar de homepagina.
+            startActivity(Intent(this@LoginPageActivity, HomePageActivity::class.java))
+            finish() // Zodat ze niet kunnen terug klikken.
 
         }
     }

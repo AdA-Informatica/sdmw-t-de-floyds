@@ -168,4 +168,9 @@
         </LinearLayout>
 
     </LinearLayout>
+
+    <include
+            android:id="@+id/rl_login_page_loading_screen"
+            layout="@layout/loading_screen" />
+
 </FrameLayout>

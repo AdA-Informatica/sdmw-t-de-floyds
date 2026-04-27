@@ -1,5 +1,10 @@
 <resources>
 
+    <!-- Navigation menu -->
+    <string name="navigation_menu_item_home">Informatie</string>
+    <string name="navigation_menu_item_events">Evenementen</string>
+    <string name="navigation_menu_item_profile">Profiel</string>
+
     <!-- Registration page -->
     <string name="app_name">SDMW</string>
     <string name="register_page_heading_header">Account aanmaken</string>
@@ -36,5 +41,9 @@
     <string name="home_page_events_title">Events in jouw buurt:</string>
     <string name="home_page_events_description">Bekijk het eventoverzicht en filter op jouw gemeente om te zien welke activiteiten er bij jou in de buurt zijn.</string>
     <string name="home_page_events_button">Zie overzicht</string>
+    <string name="events_fragment_placeholder">Evenementenoverzicht</string>
+    <string name="profile_fragment_placeholder">Profielpagina</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

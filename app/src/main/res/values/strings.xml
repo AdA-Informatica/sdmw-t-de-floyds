@@ -43,6 +43,25 @@
     <string name="home_page_events_button">Zie overzicht</string>
     <string name="events_fragment_placeholder">Evenementenoverzicht</string>
     <string name="profile_fragment_placeholder">Profielpagina</string>
+
+    <!-- Create event page -->
+    <string name="create_event_page_heading_header">Event aanmaken</string>
+    <string name="create_event_page_heading_subheading">Vul de gegevens in voor het nieuwe event</string>
+    <string name="create_event_page_form_name_label">Naam</string>
+    <string name="create_event_page_form_name_hint">Naam van het event</string>
+    <string name="create_event_page_form_description_label">Beschrijving</string>
+    <string name="create_event_page_form_description_hint">Beschrijving van het event</string>
+    <string name="create_event_page_form_date_label">Datum</string>
+    <string name="create_event_page_form_date_hint">Selecteer een datum</string>
+    <string name="create_event_page_form_location_label">Gemeente</string>
+    <string name="create_event_page_form_location_hint">Zoek een gemeente…</string>
+    <string name="create_event_page_form_type_label">Type</string>
+    <string name="create_event_page_form_type_hint">Selecteer een type</string>
+    <string name="create_event_page_form_submit_button">Event aanmaken</string>
+    <string name="create_event_page_form_cancel_first_part">Toch niet?</string>
+    <string name="create_event_page_form_cancel_second_part">Annuleren</string>
+    <string name="create_event_page_form_error_empty_field_message">*Dit veld is verplicht*</string>
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

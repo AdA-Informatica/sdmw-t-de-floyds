@@ -14,8 +14,8 @@
             android:supportsRtl="true"
             android:theme="@style/Theme.SDMW">
         <activity
-                android:name=".ui.HomePageActivity"
-                android:exported="false" />
+                android:name=".ui.MainActivity"
+                android:exported="true" />
         <activity
                 android:name=".ui.LoginPageActivity"
                 android:exported="true">
@@ -27,7 +27,7 @@
         </activity>
         <activity
                 android:name=".ui.RegisterPageActivity"
-                android:exported="true"></activity>
+                android:exported="true"/>
     </application>
 
 </manifest>

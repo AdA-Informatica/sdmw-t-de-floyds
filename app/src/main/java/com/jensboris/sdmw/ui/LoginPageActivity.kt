@@ -1,6 +1,5 @@
 package com.jensboris.sdmw.ui
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -17,7 +16,6 @@ import com.jensboris.sdmw.service.SessionManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.coroutines.CoroutineContext
 
 class LoginPageActivity : AppCompatActivity() {
 
@@ -93,7 +91,7 @@ class LoginPageActivity : AppCompatActivity() {
             SessionManager.loggedInAccount = foundAccount
 
             // Navigeren naar de homepagina.
-            startActivity(Intent(this@LoginPageActivity, HomePageActivity::class.java))
+            startActivity(Intent(this@LoginPageActivity, MainActivity::class.java))
             finish() // Zodat ze niet kunnen terug klikken.
 
         }

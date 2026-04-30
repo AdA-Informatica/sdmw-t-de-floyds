@@ -12,6 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:layout_marginTop="50dp"
         android:padding="20dp">
 
         <LinearLayout
@@ -27,14 +28,6 @@
                 android:textColor="#fff"
                 android:fontFamily="@font/inter_medium"
                 android:textSize="26sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_heading_subheading"
-                android:textColor="#8A8A8A"
-                android:fontFamily="@font/inter_medium"
-                android:textSize="14sp" />
 
         </LinearLayout>
 
@@ -95,7 +88,7 @@
                 android:id="@+id/et_create_event_page_form_date"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="none"
+                android:inputType="date"
                 android:focusable="false"
                 android:clickable="true"
                 android:background="@drawable/form_input_field"

@@ -100,11 +100,11 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_events_list"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="417dp"
         android:layout_weight="1"
+        android:clipToPadding="false"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:clipToPadding="false"
         tools:listitem="@layout/item_event_card" />
 
 </LinearLayout>

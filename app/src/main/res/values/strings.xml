@@ -43,12 +43,15 @@
     <string name="home_page_events_button">Zie overzicht</string>
     <string name="events_fragment_placeholder">Evenementenoverzicht</string>
     <string name="profile_fragment_placeholder">Profielpagina</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!-- Events page -->
     <string name="events_page_heading_header">Events</string>
     <string name="events_page_heading_subheading">Ontdek events bij jou in de buurt</string>
     <string name="events_page_search_hint">Zoek op titel of gemeente…</string>
+
+    <!-- Profile page -->
+    <string name="profile_page_heading_header">Profiel</string>
+    <string name="profile_page_account_container_account_name">John Doe</string>
+    <string name="profile_page_account_container_account_role">Jongere</string>
 
 </resources>

@@ -2,6 +2,7 @@ package com.jensboris.sdmw.ui
 
 import com.jensboris.sdmw.service.SessionManager
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -153,8 +154,10 @@ class CreateEventPageActivity : AppCompatActivity() {
         val currentAccount = SessionManager.loggedInAccount
         val accountId = currentAccount?.id
 
+        // Sessie verlopen? Breng gebruiker naar het login scherm
         if (accountId == null) {
-            Toast.makeText(this, "Sessie verlopen. Log opnieuw in.", Toast.LENGTH_LONG).show()
+            startActivity(Intent(this, LoginPageActivity::class.java))
+            finish()
             return
         }
 

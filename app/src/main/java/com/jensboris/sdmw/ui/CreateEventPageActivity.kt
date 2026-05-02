@@ -12,6 +12,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.RelativeLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.jensboris.sdmw.R
@@ -37,6 +38,7 @@ class CreateEventPageActivity : AppCompatActivity() {
     private lateinit var descriptionTextField: EditText
     private lateinit var submitButton: Button
     private lateinit var cancelButton: LinearLayout
+    private lateinit var loadingScreen: RelativeLayout
 
     private lateinit var nameErrorTextView: TextView
     private lateinit var dateErrorTextView: TextView
@@ -62,6 +64,7 @@ class CreateEventPageActivity : AppCompatActivity() {
         descriptionTextField = findViewById(R.id.et_create_event_page_form_description)
         submitButton = findViewById(R.id.btn_create_event_page_submit_button)
         cancelButton = findViewById(R.id.ll_create_event_page_cancel_button)
+        loadingScreen = findViewById(R.id.rl_create_event_page_loading_screen)
 
         // Foutmeldingne ophalen
         nameErrorTextView = findViewById(R.id.tv_create_event_page_form_name_error)
@@ -82,6 +85,7 @@ class CreateEventPageActivity : AppCompatActivity() {
     }
 
     private fun setupCommuneDropdown() {
+
         // Gemeentes ophalen uit tabel communes en opstellen in dropdown
         lifecycleScope.launch {
             val communes = withContext(Dispatchers.IO) {
@@ -162,6 +166,9 @@ class CreateEventPageActivity : AppCompatActivity() {
         val type = selectedType!!
         val communeId = selectedCommuneId!!
 
+        // Laadscherm tonen
+        loadingScreen.visibility = View.VISIBLE
+
         lifecycleScope.launch {
             // Event object aanmaken
             val event = Event(
@@ -179,12 +186,14 @@ class CreateEventPageActivity : AppCompatActivity() {
                 try {
                     EventDao.save(event)
                     withContext(Dispatchers.Main) {
+                        loadingScreen.visibility = View.GONE
                         Toast.makeText(this@CreateEventPageActivity, "Evenement opgeslagen!", Toast.LENGTH_SHORT).show()
                         finish()
                     }
                 } catch (e: Exception) {
                     Log.e("CreateEvent", "Fout bij opslaan", e)
                     withContext(Dispatchers.Main) {
+                        loadingScreen.visibility = View.GONE
                         Toast.makeText(this@CreateEventPageActivity, "Fout bij opslaan: ${e.message}", Toast.LENGTH_LONG).show()
                     }
                 }

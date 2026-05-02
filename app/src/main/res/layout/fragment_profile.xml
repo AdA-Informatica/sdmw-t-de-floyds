@@ -42,7 +42,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/profile_page_profile_container_background"
-                android:padding="18dp">
+                android:padding="18dp"
+                android:layout_marginBottom="20dp">
 
             <androidx.cardview.widget.CardView
                     android:layout_width="wrap_content"
@@ -82,10 +83,28 @@
             </LinearLayout>
         </LinearLayout>
 
-        <ListView
+        <LinearLayout
+                android:orientation="vertical"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scrollbars="horizontal" />
+                android:layout_height="match_parent">
+
+            <TextView
+                    android:text="@string/profile_page_badges_heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#fff"
+                    android:fontFamily="@font/inter_medium"
+                    android:layout_marginBottom="10dp"
+                    android:textSize="18sp" />
+
+            <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/profile_page_badges_flexbox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:flexWrap="wrap"
+                    app:flexDirection="row"/>
+        </LinearLayout>
+
     </LinearLayout>
 
 </ScrollView>

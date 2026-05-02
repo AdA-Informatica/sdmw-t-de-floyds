@@ -53,5 +53,7 @@
     <string name="profile_page_heading_header">Profiel</string>
     <string name="profile_page_account_container_account_name">John Doe</string>
     <string name="profile_page_account_container_account_role">Jongere</string>
+    <string name="profile_page_badges_heading">Badges</string>
+    <string name="profile_page_list_item_badge_name_placeholder">Badge Lorem Ipsum</string>
 
 </resources>

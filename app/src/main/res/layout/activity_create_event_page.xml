@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -15,6 +14,7 @@
         android:layout_marginTop="50dp"
         android:padding="20dp">
 
+        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -31,6 +31,7 @@
 
         </LinearLayout>
 
+        <!-- Naam veld -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -70,6 +71,7 @@
 
         </LinearLayout>
 
+        <!-- Datum veld -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -88,7 +90,7 @@
                 android:id="@+id/et_create_event_page_form_date"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="date"
+                android:inputType="none"
                 android:focusable="false"
                 android:clickable="true"
                 android:background="@drawable/form_input_field"
@@ -111,6 +113,7 @@
 
         </LinearLayout>
 
+        <!-- Locatie veld -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -125,19 +128,18 @@
                 android:textColor="#8A8A8A"
                 android:layout_marginBottom="5dp" />
 
-            <AutoCompleteTextView
-                android:id="@+id/actv_create_event_page_form_location"
+            <EditText
+                android:id="@+id/et_create_event_page_form_location"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:inputType="text"
                 android:background="@drawable/form_input_field"
                 android:hint="@string/create_event_page_form_location_hint"
                 android:textColorHint="#8A8A8A"
                 android:padding="15dp"
                 android:textSize="16sp"
                 android:fontFamily="@font/inter_medium"
-                android:textColor="#fff"
-                android:dropDownWidth="match_parent"
-                android:completionThreshold="1" />
+                android:textColor="#fff" />
 
             <TextView
                 android:id="@+id/tv_create_event_page_form_location_error"
@@ -151,6 +153,51 @@
 
         </LinearLayout>
 
+        <!-- Gemeente veld -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/create_event_page_form_commune_label"
+                android:fontFamily="@font/inter_medium"
+                android:textColor="#8A8A8A"
+                android:layout_marginBottom="5dp" />
+
+            <AutoCompleteTextView
+                android:id="@+id/actv_create_event_page_form_commune"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/form_input_field"
+                android:hint="@string/create_event_page_form_commune_hint"
+                android:textColorHint="#8A8A8A"
+                android:padding="15dp"
+                android:textSize="16sp"
+                android:fontFamily="@font/inter_medium"
+                android:textColor="#fff"
+                android:dropDownWidth="match_parent"
+                android:completionThreshold="0"
+                android:inputType="none"
+                android:focusable="false"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/tv_create_event_page_form_commune_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/create_event_page_form_error_empty_field_message"
+                android:textColor="#DE1616"
+                android:layout_marginTop="5dp"
+                android:fontFamily="@font/inter_medium"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <!-- Type veld -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -194,6 +241,7 @@
 
         </LinearLayout>
 
+        <!-- Beschrijving veld -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -235,6 +283,7 @@
 
         </LinearLayout>
 
+        <!-- Submit knop -->
         <Button
             android:id="@+id/btn_create_event_page_submit_button"
             android:layout_width="match_parent"
@@ -245,6 +294,7 @@
             android:textAllCaps="false"
             android:layout_marginBottom="15dp" />
 
+        <!-- Annuleren -->
         <LinearLayout
             android:id="@+id/ll_create_event_page_cancel_button"
             android:orientation="horizontal"

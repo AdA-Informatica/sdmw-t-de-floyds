@@ -1,4 +1,265 @@
 package com.jensboris.sdmw.ui
 
-class CreateEventPageActivity {
+import com.jensboris.sdmw.service.SessionManager
+import android.app.DatePickerDialog
+import android.os.Bundle
+import android.util.Log
+import android.view.View
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.jensboris.sdmw.R
+import com.jensboris.sdmw.dao.CommuneDao
+import com.jensboris.sdmw.dao.EventDao
+import com.jensboris.sdmw.entity.Commune
+import com.jensboris.sdmw.entity.Event
+import com.jensboris.sdmw.entity.EventType
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Calendar
+
+class CreateEventPageActivity : AppCompatActivity() {
+
+    private lateinit var nameTextField: EditText
+    private lateinit var dateTextField: EditText
+    private lateinit var locationTextField: EditText
+    private lateinit var communeTextField: AutoCompleteTextView
+    private lateinit var typeTextField: AutoCompleteTextView
+    private lateinit var descriptionTextField: EditText
+    private lateinit var submitButton: Button
+    private lateinit var cancelButton: LinearLayout
+
+    private lateinit var nameErrorTextView: TextView
+    private lateinit var dateErrorTextView: TextView
+    private lateinit var locationErrorTextView: TextView
+    private lateinit var communeErrorTextView: TextView
+    private lateinit var typeErrorTextView: TextView
+    private lateinit var descriptionErrorTextView: TextView
+
+    private var selectedCommuneId: Int? = null
+    private var selectedDate: LocalDateTime? = null
+    private var selectedType: EventType? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_create_event_page)
+
+        // Views ophalen
+        nameTextField = findViewById(R.id.et_create_event_page_form_name)
+        dateTextField = findViewById(R.id.et_create_event_page_form_date)
+        locationTextField = findViewById(R.id.et_create_event_page_form_location)
+        communeTextField = findViewById(R.id.actv_create_event_page_form_commune)
+        typeTextField = findViewById(R.id.actv_create_event_page_form_type)
+        descriptionTextField = findViewById(R.id.et_create_event_page_form_description)
+        submitButton = findViewById(R.id.btn_create_event_page_submit_button)
+        cancelButton = findViewById(R.id.ll_create_event_page_cancel_button)
+
+        // Foutmeldingne ophalen
+        nameErrorTextView = findViewById(R.id.tv_create_event_page_form_name_error)
+        dateErrorTextView = findViewById(R.id.tv_create_event_page_form_date_error)
+        locationErrorTextView = findViewById(R.id.tv_create_event_page_form_location_error)
+        communeErrorTextView = findViewById(R.id.tv_create_event_page_form_commune_error)
+        typeErrorTextView = findViewById(R.id.tv_create_event_page_form_type_error)
+        descriptionErrorTextView = findViewById(R.id.tv_create_event_page_form_description_error)
+
+        // Dropdowns en datepicker opstellen
+        setupTypeDropdown()
+        setupDatePicker()
+        setupCommuneDropdown()
+
+        // Click events opstellen instellen op knoppen
+        submitButton.setOnClickListener { handleFormSubmit() }
+        cancelButton.setOnClickListener { finish() }
+    }
+
+    private fun setupCommuneDropdown() {
+        // Gemeentes ophalen uit tabel communes en opstellen in dropdown
+        lifecycleScope.launch {
+            val communes = withContext(Dispatchers.IO) {
+                CommuneDao.findAll()
+            }
+            val adapter = ArrayAdapter(
+                this@CreateEventPageActivity,
+                android.R.layout.simple_dropdown_item_1line,
+                communes.map { it.name }
+            )
+            communeTextField.setAdapter(adapter)
+            communeTextField.setOnClickListener { communeTextField.showDropDown() }
+
+            // Wanneer een gemeente geselecteerd wordt, de id opslaan
+            communeTextField.setOnItemClickListener { _, _, position, _ ->
+                selectedCommuneId = communes[position].id
+            }
+        }
+    }
+
+    private fun setupTypeDropdown() {
+        // Types ophalen uit enum en opstellen in dropdown
+        val types = EventType.entries.map { it.name }
+        val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, types)
+        typeTextField.setAdapter(adapter)
+        typeTextField.setOnClickListener { typeTextField.showDropDown() }
+
+        // Wanneer een type geselecteerd wordt, de enum waarde opslaan
+        typeTextField.setOnItemClickListener { _, _, position, _ ->
+            selectedType = EventType.entries[position]
+        }
+    }
+
+    private fun setupDatePicker() {
+        // Datepicker tonene wanneer gebruiker op de datumveld klikt
+        dateTextField.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            DatePickerDialog(
+                this,
+                { _, year, month, day ->
+                    selectedDate = LocalDateTime.of(year, month + 1, day, 0, 0)
+                    dateTextField.setText("$day-${month + 1}-$year")
+                },
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+            ).show()
+        }
+    }
+
+    private fun handleFormSubmit() {
+        resetFormErrors()
+
+        // Controleer of alle velden correct zijn ingevuld
+        var hasErrors = false
+        if (!isNameValid()) hasErrors = true
+        if (!isDateValid()) hasErrors = true
+        if (!isLocationValid()) hasErrors = true
+        if (!isCommuneValid()) hasErrors = true
+        if (!isTypeValid()) hasErrors = true
+        if (!isDescriptionValid()) hasErrors = true
+        if (hasErrors) return
+
+        // Checken of sessie nog geldig is
+        val currentAccount = SessionManager.loggedInAccount
+        val accountId = currentAccount?.id
+
+        if (accountId == null) {
+            Toast.makeText(this, "Sessie verlopen. Log opnieuw in.", Toast.LENGTH_LONG).show()
+            return
+        }
+
+        // Veldwaarden ophalen
+        val name = nameTextField.text.toString()
+        val description = descriptionTextField.text.toString()
+        val location = locationTextField.text.toString()
+        val date = selectedDate!!
+        val type = selectedType!!
+        val communeId = selectedCommuneId!!
+
+        lifecycleScope.launch {
+            // Event object aanmaken
+            val event = Event(
+                name = name,
+                description = description,
+                date = date,
+                location = location,
+                type = type,
+                communeId = communeId,
+                eventCreatorId = accountId
+            )
+
+            // Event opslaan in database
+            withContext(Dispatchers.IO) {
+                try {
+                    EventDao.save(event)
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(this@CreateEventPageActivity, "Evenement opgeslagen!", Toast.LENGTH_SHORT).show()
+                        finish()
+                    }
+                } catch (e: Exception) {
+                    Log.e("CreateEvent", "Fout bij opslaan", e)
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(this@CreateEventPageActivity, "Fout bij opslaan: ${e.message}", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun resetFormErrors() {
+        // Alle foutstijlen en foutmeldingen resetten
+        nameTextField.setBackgroundResource(R.drawable.form_input_field)
+        dateTextField.setBackgroundResource(R.drawable.form_input_field)
+        locationTextField.setBackgroundResource(R.drawable.form_input_field)
+        communeTextField.setBackgroundResource(R.drawable.form_input_field)
+        typeTextField.setBackgroundResource(R.drawable.form_input_field)
+        descriptionTextField.setBackgroundResource(R.drawable.form_input_field)
+
+        nameErrorTextView.visibility = View.GONE
+        dateErrorTextView.visibility = View.GONE
+        locationErrorTextView.visibility = View.GONE
+        communeErrorTextView.visibility = View.GONE
+        typeErrorTextView.visibility = View.GONE
+        descriptionErrorTextView.visibility = View.GONE
+    }
+
+    private fun isNameValid(): Boolean {
+        if (nameTextField.text.isNullOrBlank()) {
+            nameTextField.setBackgroundResource(R.drawable.form_error_input_field)
+            nameErrorTextView.visibility = View.VISIBLE
+            return false
+        }
+        return true
+    }
+
+    private fun isDateValid(): Boolean {
+        if (selectedDate == null) {
+            dateTextField.setBackgroundResource(R.drawable.form_error_input_field)
+            dateErrorTextView.visibility = View.VISIBLE
+            return false
+        }
+        return true
+    }
+
+    private fun isLocationValid(): Boolean {
+        if (locationTextField.text.isNullOrBlank()) {
+            locationTextField.setBackgroundResource(R.drawable.form_error_input_field)
+            locationErrorTextView.visibility = View.VISIBLE
+            return false
+        }
+        return true
+    }
+
+    private fun isCommuneValid(): Boolean {
+        if (selectedCommuneId == null) {
+            communeTextField.setBackgroundResource(R.drawable.form_error_input_field)
+            communeErrorTextView.visibility = View.VISIBLE
+            return false
+        }
+        return true
+    }
+
+    private fun isTypeValid(): Boolean {
+        if (selectedType == null) {
+            typeTextField.setBackgroundResource(R.drawable.form_error_input_field)
+            typeErrorTextView.visibility = View.VISIBLE
+            return false
+        }
+        return true
+    }
+
+    private fun isDescriptionValid(): Boolean {
+        if (descriptionTextField.text.isNullOrBlank()) {
+            descriptionTextField.setBackgroundResource(R.drawable.form_error_input_field)
+            descriptionErrorTextView.visibility = View.VISIBLE
+            return false
+        }
+        return true
+    }
 }

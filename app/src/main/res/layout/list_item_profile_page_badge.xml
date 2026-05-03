@@ -16,5 +16,5 @@
             android:id="@+id/tv_list_item_profile_page_badge_name"
             android:textColor="#fff"
             android:fontFamily="@font/inter_medium"
-            android:textSize="16sp" />
+            android:textSize="12sp" />
 </LinearLayout>

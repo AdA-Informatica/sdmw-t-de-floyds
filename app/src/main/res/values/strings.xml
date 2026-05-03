@@ -54,6 +54,11 @@
     <string name="profile_page_account_container_account_name">John Doe</string>
     <string name="profile_page_account_container_account_role">Jongere</string>
     <string name="profile_page_badges_heading">Badges</string>
+    <string name="profile_page_badges_no_badges">Je hebt nog geen badges!</string>
     <string name="profile_page_list_item_badge_name_placeholder">Badge Lorem Ipsum</string>
+    <string name="profile_page_list_item_signed_up_event_title_placeholder">Urban Skills Workshop</string>
+    <string name="profile_page_list_item_signed_up_event_location_placeholder">Roosendaal</string>
+    <string name="profile_page_signed_up_events_header">Ingeschreven events</string>
+    <string name="profile_page_signed_up_events_no_event">Je hebt je nog nergens voor ingeschreven!</string>
 
 </resources>

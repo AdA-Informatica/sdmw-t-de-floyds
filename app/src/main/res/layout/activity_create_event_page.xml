@@ -1,271 +1,322 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_color"
     tools:context=".ui.CreateEventPageActivity">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginTop="50dp"
-        android:padding="20dp">
+        android:layout_height="match_parent"
+        android:background="@color/background_color">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="25dp">
+            android:layout_marginTop="50dp"
+            android:padding="20dp">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/create_event_page_heading_header"
+                android:orientation="vertical"
+                android:layout_marginBottom="25dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_heading_header"
+                    android:textColor="#fff"
+                    android:fontFamily="@font/inter_medium"
+                    android:textSize="26sp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="15dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_name_label"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#8A8A8A"
+                    android:layout_marginBottom="5dp" />
+
+                <EditText
+                    android:id="@+id/et_create_event_page_form_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:background="@drawable/form_input_field"
+                    android:hint="@string/create_event_page_form_name_hint"
+                    android:textColorHint="#8A8A8A"
+                    android:padding="15dp"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#fff" />
+
+                <TextView
+                    android:id="@+id/tv_create_event_page_form_name_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_error_empty_field_message"
+                    android:textColor="#DE1616"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="15dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_date_label"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#8A8A8A"
+                    android:layout_marginBottom="5dp" />
+
+                <EditText
+                    android:id="@+id/et_create_event_page_form_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:background="@drawable/form_input_field"
+                    android:hint="@string/create_event_page_form_date_hint"
+                    android:textColorHint="#8A8A8A"
+                    android:padding="15dp"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#fff" />
+
+                <TextView
+                    android:id="@+id/tv_create_event_page_form_date_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_error_empty_field_message"
+                    android:textColor="#DE1616"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="15dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_location_label"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#8A8A8A"
+                    android:layout_marginBottom="5dp" />
+
+                <EditText
+                    android:id="@+id/et_create_event_page_form_location"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:background="@drawable/form_input_field"
+                    android:hint="@string/create_event_page_form_location_hint"
+                    android:textColorHint="#8A8A8A"
+                    android:padding="15dp"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#fff" />
+
+                <TextView
+                    android:id="@+id/tv_create_event_page_form_location_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_error_empty_field_message"
+                    android:textColor="#DE1616"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="15dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_commune_label"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#8A8A8A"
+                    android:layout_marginBottom="5dp" />
+
+                <AutoCompleteTextView
+                    android:id="@+id/actv_create_event_page_form_commune"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/form_input_field"
+                    android:hint="@string/create_event_page_form_commune_hint"
+                    android:textColorHint="#8A8A8A"
+                    android:padding="15dp"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#fff"
+                    android:dropDownWidth="match_parent"
+                    android:completionThreshold="0"
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:clickable="true" />
+
+                <TextView
+                    android:id="@+id/tv_create_event_page_form_commune_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_error_empty_field_message"
+                    android:textColor="#DE1616"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="15dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_type_label"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#8A8A8A"
+                    android:layout_marginBottom="5dp" />
+
+                <AutoCompleteTextView
+                    android:id="@+id/actv_create_event_page_form_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/form_input_field"
+                    android:hint="@string/create_event_page_form_type_hint"
+                    android:textColorHint="#8A8A8A"
+                    android:padding="15dp"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#fff"
+                    android:dropDownWidth="match_parent"
+                    android:completionThreshold="0"
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:clickable="true" />
+
+                <TextView
+                    android:id="@+id/tv_create_event_page_form_type_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_error_empty_field_message"
+                    android:textColor="#DE1616"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_description_label"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#8A8A8A"
+                    android:layout_marginBottom="5dp" />
+
+                <EditText
+                    android:id="@+id/et_create_event_page_form_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine"
+                    android:minLines="3"
+                    android:gravity="top"
+                    android:background="@drawable/form_input_field"
+                    android:hint="@string/create_event_page_form_description_hint"
+                    android:textColorHint="#8A8A8A"
+                    android:padding="15dp"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#fff" />
+
+                <TextView
+                    android:id="@+id/tv_create_event_page_form_description_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_error_empty_field_message"
+                    android:textColor="#DE1616"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_create_event_page_submit_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/create_event_page_form_submit_button"
+                android:background="@drawable/button_style"
                 android:textColor="#fff"
-                android:fontFamily="@font/inter_medium"
-                android:textSize="26sp" />
+                android:textAllCaps="false"
+                android:layout_marginBottom="15dp" />
+
+            <LinearLayout
+                android:id="@+id/ll_create_event_page_cancel_button"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_cancel_first_part"
+                    android:textColor="#8A8A8A"
+                    android:layout_marginEnd="5dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_page_form_cancel_second_part"
+                    android:textColor="#238F63" />
+
+            </LinearLayout>
 
         </LinearLayout>
+    </ScrollView>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="15dp">
+    <include
+        android:id="@+id/rl_create_event_page_loading_screen"
+        layout="@layout/loading_screen" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_name_label"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#8A8A8A"
-                android:layout_marginBottom="5dp" />
-
-            <EditText
-                android:id="@+id/et_create_event_page_form_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text"
-                android:background="@drawable/form_input_field"
-                android:hint="@string/create_event_page_form_name_hint"
-                android:textColorHint="#8A8A8A"
-                android:padding="15dp"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#fff" />
-
-            <TextView
-                android:id="@+id/tv_create_event_page_form_name_error"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_error_empty_field_message"
-                android:textColor="#DE1616"
-                android:layout_marginTop="5dp"
-                android:fontFamily="@font/inter_medium"
-                android:visibility="gone" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="15dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_date_label"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#8A8A8A"
-                android:layout_marginBottom="5dp" />
-
-            <EditText
-                android:id="@+id/et_create_event_page_form_date"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="date"
-                android:focusable="false"
-                android:clickable="true"
-                android:background="@drawable/form_input_field"
-                android:hint="@string/create_event_page_form_date_hint"
-                android:textColorHint="#8A8A8A"
-                android:padding="15dp"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#fff" />
-
-            <TextView
-                android:id="@+id/tv_create_event_page_form_date_error"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_error_empty_field_message"
-                android:textColor="#DE1616"
-                android:layout_marginTop="5dp"
-                android:fontFamily="@font/inter_medium"
-                android:visibility="gone" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="15dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_location_label"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#8A8A8A"
-                android:layout_marginBottom="5dp" />
-
-            <AutoCompleteTextView
-                android:id="@+id/actv_create_event_page_form_location"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/form_input_field"
-                android:hint="@string/create_event_page_form_location_hint"
-                android:textColorHint="#8A8A8A"
-                android:padding="15dp"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#fff"
-                android:dropDownWidth="match_parent"
-                android:completionThreshold="1" />
-
-            <TextView
-                android:id="@+id/tv_create_event_page_form_location_error"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_error_empty_field_message"
-                android:textColor="#DE1616"
-                android:layout_marginTop="5dp"
-                android:fontFamily="@font/inter_medium"
-                android:visibility="gone" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="15dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_type_label"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#8A8A8A"
-                android:layout_marginBottom="5dp" />
-
-            <AutoCompleteTextView
-                android:id="@+id/actv_create_event_page_form_type"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/form_input_field"
-                android:hint="@string/create_event_page_form_type_hint"
-                android:textColorHint="#8A8A8A"
-                android:padding="15dp"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#fff"
-                android:dropDownWidth="match_parent"
-                android:completionThreshold="0"
-                android:inputType="none"
-                android:focusable="false"
-                android:clickable="true" />
-
-            <TextView
-                android:id="@+id/tv_create_event_page_form_type_error"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_error_empty_field_message"
-                android:textColor="#DE1616"
-                android:layout_marginTop="5dp"
-                android:fontFamily="@font/inter_medium"
-                android:visibility="gone" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="20dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_description_label"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#8A8A8A"
-                android:layout_marginBottom="5dp" />
-
-            <EditText
-                android:id="@+id/et_create_event_page_form_description"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textMultiLine"
-                android:minLines="3"
-                android:gravity="top"
-                android:background="@drawable/form_input_field"
-                android:hint="@string/create_event_page_form_description_hint"
-                android:textColorHint="#8A8A8A"
-                android:padding="15dp"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_medium"
-                android:textColor="#fff" />
-
-            <TextView
-                android:id="@+id/tv_create_event_page_form_description_error"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_error_empty_field_message"
-                android:textColor="#DE1616"
-                android:layout_marginTop="5dp"
-                android:fontFamily="@font/inter_medium"
-                android:visibility="gone" />
-
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/btn_create_event_page_submit_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/create_event_page_form_submit_button"
-            android:background="@drawable/button_style"
-            android:textColor="#fff"
-            android:textAllCaps="false"
-            android:layout_marginBottom="15dp" />
-
-        <LinearLayout
-            android:id="@+id/ll_create_event_page_cancel_button"
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_cancel_first_part"
-                android:textColor="#8A8A8A"
-                android:layout_marginEnd="5dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/create_event_page_form_cancel_second_part"
-                android:textColor="#238F63" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-</ScrollView>
+</FrameLayout>

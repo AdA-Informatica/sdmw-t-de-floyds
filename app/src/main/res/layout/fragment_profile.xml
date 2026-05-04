@@ -1,17 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/background_color"
-    android:padding="24dp">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background_color"
+        android:padding="20dp"
+        android:orientation="vertical">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/profile_fragment_placeholder"
-        android:textColor="#FFFFFF"
-        android:textSize="20sp" />
 
-</FrameLayout>
+    <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="20dp">
+
+            <TextView
+                    android:text="@string/profile_page_heading_header"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#fff"
+                    android:fontFamily="@font/inter_medium"
+                    android:textSize="24sp"
+                    android:layout_weight="1" />
+
+            <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="fill_parent"
+                    app:srcCompat="@drawable/logout_button"
+                    android:id="@+id/iv_profile_page_logout_button" />
+
+        </LinearLayout>
+
+        <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/profile_page_profile_container_background"
+                android:padding="18dp"
+                android:layout_marginBottom="20dp">
+
+            <androidx.cardview.widget.CardView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="#142E24"
+                    app:cardCornerRadius="999dp"
+                    android:layout_marginEnd="15dp">
+
+                <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        app:srcCompat="@drawable/user_icon"
+                        android:layout_margin="10dp" />
+            </androidx.cardview.widget.CardView>
+
+            <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center">
+
+                <TextView
+                        android:text="@string/profile_page_account_container_account_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/tv_profile_page_account_container_account_name"
+                        android:textColor="#fff"
+                        android:fontFamily="@font/inter_medium" />
+
+                <TextView
+                        android:text="@string/profile_page_account_container_account_role"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/tv_profile_page_account_container_account_role"
+                        android:textColor="#8C8C8C"
+                        android:fontFamily="@font/inter_medium" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="20dp">
+
+            <TextView
+                    android:text="@string/profile_page_badges_heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#fff"
+                    android:fontFamily="@font/inter_medium"
+                    android:layout_marginBottom="10dp"
+                    android:textSize="18sp" />
+
+            <TextView
+                    android:text="@string/profile_page_badges_no_badges"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/tv_profile_page_badges_no_badges_text"
+                    android:textColor="#909090"
+                    android:fontFamily="@font/inter_medium"
+                    android:visibility="gone" />
+
+            <ProgressBar
+                    style="?android:attr/progressBarStyle"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:id="@+id/profile_page_badges_loading_spinner" />
+
+            <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/profile_page_badges_flexbox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:flexWrap="wrap"
+                    app:flexDirection="row" />
+
+        </LinearLayout>
+
+        <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="20dp">
+
+            <TextView
+                    android:text="@string/profile_page_signed_up_events_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#fff"
+                    android:fontFamily="@font/inter_medium"
+                    android:layout_marginBottom="10dp"
+                    android:textSize="18sp" />
+
+            <TextView
+                    android:text="@string/profile_page_signed_up_events_no_event"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/tv_profile_page_signed_up_events_no_events_text"
+                    android:textColor="#909090"
+                    android:fontFamily="@font/inter_medium"
+                    android:visibility="gone" />
+
+            <ProgressBar
+                    style="?android:attr/progressBarStyle"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:id="@+id/profile_page_signed_up_events_loading_spinner" />
+
+            <ListView
+                    android:layout_width="match_parent"
+                    android:layout_height="800dp"
+                    android:id="@+id/lv_profile_page_signed_up_events_list"
+                    android:divider="@android:color/transparent"
+                    android:dividerHeight="10dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>
 

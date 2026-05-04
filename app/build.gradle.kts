@@ -64,8 +64,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation("mysql:mysql-connector-java:5.1.49")
+    implementation("com.google.android.flexbox:flexbox:3.0.0")
     implementation(libs.volley)
     implementation(libs.gson)
-//    implementation("com.android.volley:volley:1.2.1")
-//    implementation("com.google.code.gson:gson:2.13.2")
 }

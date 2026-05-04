@@ -63,12 +63,21 @@
     <string name="create_event_page_form_cancel_second_part">Annuleren</string>
     <string name="create_event_page_form_error_empty_field_message">*Dit veld is verplicht*</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-
     <!-- Events page -->
     <string name="events_page_heading_header">Events</string>
     <string name="events_page_heading_subheading">Ontdek events bij jou in de buurt</string>
     <string name="events_page_search_hint">Zoek op titel of gemeente…</string>
+
+    <!-- Profile page -->
+    <string name="profile_page_heading_header">Profiel</string>
+    <string name="profile_page_account_container_account_name">John Doe</string>
+    <string name="profile_page_account_container_account_role">Jongere</string>
+    <string name="profile_page_badges_heading">Badges</string>
+    <string name="profile_page_badges_no_badges">Je hebt nog geen badges!</string>
+    <string name="profile_page_list_item_badge_name_placeholder">Badge Lorem Ipsum</string>
+    <string name="profile_page_list_item_signed_up_event_title_placeholder">Urban Skills Workshop</string>
+    <string name="profile_page_list_item_signed_up_event_location_placeholder">Roosendaal</string>
+    <string name="profile_page_signed_up_events_header">Ingeschreven events</string>
+    <string name="profile_page_signed_up_events_no_event">Je hebt je nog nergens voor ingeschreven!</string>
 
 </resources>

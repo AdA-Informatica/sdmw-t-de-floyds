@@ -12,10 +12,14 @@ import androidx.lifecycle.lifecycleScope
 import com.jensboris.sdmw.R
 import com.jensboris.sdmw.dao.AccountDao
 import com.jensboris.sdmw.entity.Account
+import com.jensboris.sdmw.entity.Event
+import com.jensboris.sdmw.entity.EventType
 import com.jensboris.sdmw.service.SessionManager
+import com.jensboris.sdmw.ui.event.EventDetailsPageActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalDateTime
 
 class LoginPageActivity : AppCompatActivity() {
 

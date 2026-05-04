@@ -38,7 +38,7 @@ class ProfileFragment : Fragment() {
     private lateinit var noEventRegistrationsTextView: TextView
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        // Views ophalen.
+        // View's ophalen.
         profileNameTextView = view.findViewById(R.id.tv_profile_page_account_container_account_name)
         profileRoleTextView = view.findViewById(R.id.tv_profile_page_account_container_account_role)
         logoutButton = view.findViewById(R.id.iv_profile_page_logout_button)

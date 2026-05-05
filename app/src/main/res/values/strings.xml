@@ -68,6 +68,16 @@
     <string name="events_page_heading_subheading">Ontdek events bij jou in de buurt</string>
     <string name="events_page_search_hint">Zoek op titel of gemeente…</string>
 
+    <!-- Events filter -->
+    <string name="events_filter_type_label">Type</string>
+    <string name="event_type_gastles">Gastles</string>
+    <string name="event_type_beleef_dag">Beleef dag</string>
+    <string name="event_type_mdt_missie">MDT Missie</string>
+    <string name="event_type_sociale_missie">Sociale Missie</string>
+    <string name="events_filter_date_label">Datum</string>
+    <string name="events_filter_date_from_hint">Van datum</string>
+    <string name="events_filter_date_to_hint">Tot datum</string>
+
     <!-- Profile page -->
     <string name="profile_page_heading_header">Profiel</string>
     <string name="profile_page_account_container_account_name">John Doe</string>

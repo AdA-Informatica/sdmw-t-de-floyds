@@ -24,7 +24,6 @@ CREATE TABLE event (
 CREATE TABLE event_exercise (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(30) NOT NULL,
-    description MEDIUMTEXT NOT NULL,
     time TIME NOT NULL,
     event_id INT NOT NULL
 );

@@ -90,4 +90,13 @@
     <string name="profile_page_signed_up_events_header">Ingeschreven events</string>
     <string name="profile_page_signed_up_events_no_event">Je hebt je nog nergens voor ingeschreven!</string>
 
+    <!-- Event details page -->
+    <string name="event_details_back_button">Terug</string>
+    <string name="event_details_timetable_heading">Programma</string>
+    <string name="event_details_list_item_event_exercise_name_placeholder">Opening en kennismaking</string>
+    <string name="event_details_list_item_event_exercise_time_placeholder">10:00</string>
+    <string name="event_details_event_exercises_list_no_event_exercises">Er zijn nog geen programma onderdelen beschikbaar. Kom later terug!</string>
+    <string name="event_details_event_register_button">Inschrijven</string>
+    <string name="event_details_event_register_button_registered">Ingeschreven</string>
+
 </resources>

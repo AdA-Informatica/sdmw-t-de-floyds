@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/list_item_profile_page_signed_up_event_background"
+        android:padding="15dp"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+    <androidx.cardview.widget.CardView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#0F1F1A"
+            app:cardCornerRadius="10dp"
+            app:contentPadding="10dp">
+
+        <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                app:srcCompat="@drawable/clock_icon" />
+
+    </androidx.cardview.widget.CardView>
+
+    <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:layout_marginStart="15dp">
+
+        <TextView
+                android:text="@string/event_details_list_item_event_exercise_name_placeholder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/tv_list_item_event_details_event_exercise_name"
+                android:textColor="#fff"
+                android:fontFamily="@font/inter_medium" />
+
+        <TextView
+                android:text="@string/event_details_list_item_event_exercise_time_placeholder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/tv_list_item_event_details_event_exercise_time"
+                android:textColor="#898989"
+                android:fontFamily="@font/inter_medium" />
+    </LinearLayout>
+</LinearLayout>

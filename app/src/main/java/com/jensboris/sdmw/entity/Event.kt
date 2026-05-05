@@ -1,8 +1,9 @@
 package com.jensboris.sdmw.entity
 
+import java.io.Serializable
 import java.time.LocalDateTime
 
-data class Event(
+data class Event (
     val id: Int? = null,
     val name: String,
     val description: String,
@@ -11,5 +12,5 @@ data class Event(
     val type: EventType,
     val communeId: Int,
     val eventCreatorId: Int,
-)
+) : Serializable
 

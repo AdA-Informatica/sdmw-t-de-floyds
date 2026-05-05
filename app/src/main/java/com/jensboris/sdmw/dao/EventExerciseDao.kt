@@ -8,7 +8,7 @@ object EventExerciseDao {
 
     fun findAllByEventId(eventId: Int): List<EventExercise> {
         DatabaseConnectionProvider.provide().use { connection ->
-            connection.prepareStatement("SELECT * FROM event_exercise WHERE event_id = ?").use { statement ->
+            connection.prepareStatement("SELECT * FROM event_exercise WHERE event_id = ? ORDER BY time ASC").use { statement ->
 
                 statement.setInt(1, eventId)
 

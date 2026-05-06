@@ -80,6 +80,7 @@
     <string name="event_details_event_exercises_list_no_event_exercises">Er zijn nog geen programma onderdelen beschikbaar. Kom later terug!</string>
     <string name="event_details_event_register_button">Inschrijven</string>
     <string name="event_details_event_register_button_registered">Ingeschreven</string>
+    <string name="event_details_event_manage_event_exercises_button">Onderdelen beheren</string>
 
     <!-- Profile page -->
     <string name="profile_page_heading_header">Profiel</string>

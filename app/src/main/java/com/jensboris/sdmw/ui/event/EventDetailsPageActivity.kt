@@ -1,5 +1,6 @@
 package com.jensboris.sdmw.ui.event
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -10,9 +11,11 @@ import androidx.lifecycle.lifecycleScope
 import com.jensboris.sdmw.R
 import com.jensboris.sdmw.dao.EventExerciseDao
 import com.jensboris.sdmw.dao.EventRegistrationDao
+import com.jensboris.sdmw.entity.AccountRole
 import com.jensboris.sdmw.entity.Event
 import com.jensboris.sdmw.entity.EventRegistration
 import com.jensboris.sdmw.service.SessionManager
+import com.jensboris.sdmw.ui.eventexercise.EventExerciseDetailPageActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -35,6 +38,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
     private lateinit var registerStateImageView: ImageView
     private lateinit var registeredStateImageView: ImageView
     private lateinit var registerButtonLoadingSpinner: ProgressBar
+    private lateinit var manageEventExercisesButton: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,6 +57,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
         registerButtonTextView = findViewById(R.id.tv_event_details_register_button_text)
         registeredStateImageView = findViewById(R.id.iv_event_details_event_register_button_registered_state)
         registerButtonLoadingSpinner = findViewById(R.id.event_details_register_button_loading_spinner)
+        manageEventExercisesButton = findViewById(R.id.ll_event_details_manage_event_exercises_button)
 
         // Back button functionaliteit.
         backButton.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
@@ -74,6 +79,18 @@ class EventDetailsPageActivity : AppCompatActivity() {
         // Inschrijven knop event instellen.
         registerButton.setOnClickListener {
             handleRegisterButtonClick()
+        }
+
+        // Event onderdelen beheren knop alleen tonen als gebruiker een gemeente is.
+        if (SessionManager.loggedInAccount?.role == AccountRole.COMMUNE) {
+            manageEventExercisesButton.visibility = LinearLayout.VISIBLE
+
+            // Klik event instellen voor beheren van event onderdelen.
+            manageEventExercisesButton.setOnClickListener {
+                startActivity(Intent(this, EventExerciseDetailPageActivity::class.java).apply {
+                    putExtra("event", event)
+                })
+            }
         }
     }
 

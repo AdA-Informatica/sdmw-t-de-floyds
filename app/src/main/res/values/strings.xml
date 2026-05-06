@@ -63,17 +63,31 @@
     <string name="create_event_page_form_cancel_second_part">Annuleren</string>
     <string name="create_event_page_form_error_empty_field_message">*Dit veld is verplicht*</string>
 
+    <!-- Edit event page -->
+    <string name="edit_event_page_heading_header">Event bewerken</string>
+    <string name="edit_event_page_form_submit_button">Event opslaan</string>
+
     <!-- Events page -->
     <string name="events_page_heading_header">Events</string>
     <string name="events_page_heading_subheading">Ontdek events bij jou in de buurt</string>
     <string name="events_page_search_hint">Zoek op titel of gemeente…</string>
 
+    <!-- Events filter -->
+    <string name="events_filter_type_label">Type</string>
+    <string name="event_type_gastles">Gastles</string>
+    <string name="event_type_beleef_dag">Beleef dag</string>
+    <string name="event_type_mdt_missie">MDT Missie</string>
+    <string name="event_type_sociale_missie">Sociale Missie</string>
+    <string name="events_filter_date_label">Datum</string>
+    <string name="events_filter_date_from_hint">Van datum</string>
+    <string name="events_filter_date_to_hint">Tot datum</string>
+
     <!-- Event details page -->
     <string name="event_details_back_button">Terug</string>
-    <string name="event_details_information_event_name">Urban Skills Workshop</string>
-    <string name="event_details_information_tag_date">29 mei 2026</string>
-    <string name="event_details_information_tag_location">Amsterdam</string>
-    <string name="event_details_information_description">Een interactieve workshop waar jongeren nieuwe urban skills leren zoals breakdance, graffiti art en beatboxing. Sluit je aan en ontdek je talenten!</string>
+    <string name="event_details_information_event_name">Evenementnaam</string>
+    <string name="event_details_information_tag_date">Datum</string>
+    <string name="event_details_information_tag_location">Locatie</string>
+    <string name="event_details_information_description">Beschrijving</string>
     <string name="event_details_timetable_heading">Programma</string>
     <string name="event_details_list_item_event_exercise_name_placeholder">Opening en kennismaking</string>
     <string name="event_details_list_item_event_exercise_time_placeholder">10:00</string>

@@ -31,6 +31,7 @@ import java.util.Calendar
 
 class CreateEventPageActivity : AppCompatActivity() {
 
+    private lateinit var headingTextView: TextView
     private lateinit var nameTextField: EditText
     private lateinit var dateTextField: EditText
     private lateinit var locationTextField: EditText
@@ -52,11 +53,15 @@ class CreateEventPageActivity : AppCompatActivity() {
     private var selectedDate: LocalDateTime? = null
     private var selectedType: EventType? = null
 
+    private var existingEvent: Event? = null
+    private val isEditMode get() = existingEvent != null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_event_page)
 
         // Views ophalen
+        headingTextView = findViewById(R.id.tv_create_event_page_heading)
         nameTextField = findViewById(R.id.et_create_event_page_form_name)
         dateTextField = findViewById(R.id.et_create_event_page_form_date)
         locationTextField = findViewById(R.id.et_create_event_page_form_location)
@@ -67,7 +72,7 @@ class CreateEventPageActivity : AppCompatActivity() {
         cancelButton = findViewById(R.id.ll_create_event_page_cancel_button)
         loadingScreen = findViewById(R.id.rl_create_event_page_loading_screen)
 
-        // Foutmeldingne ophalen
+        // Foutmeldingen ophalen
         nameErrorTextView = findViewById(R.id.tv_create_event_page_form_name_error)
         dateErrorTextView = findViewById(R.id.tv_create_event_page_form_date_error)
         locationErrorTextView = findViewById(R.id.tv_create_event_page_form_location_error)
@@ -75,23 +80,39 @@ class CreateEventPageActivity : AppCompatActivity() {
         typeErrorTextView = findViewById(R.id.tv_create_event_page_form_type_error)
         descriptionErrorTextView = findViewById(R.id.tv_create_event_page_form_description_error)
 
+        // Edit mode controleren
+        existingEvent = intent.extras?.getSerializable("event") as? Event
+
         // Dropdowns en datepicker opstellen
         setupTypeDropdown()
         setupDatePicker()
         setupCommuneDropdown()
 
-        // Click events opstellen instellen op knoppen
+        // Titel en knoptekst aanpassen op basis van modus
+        if (isEditMode) {
+            headingTextView.text = getString(R.string.edit_event_page_heading_header)
+            submitButton.text = getString(R.string.edit_event_page_form_submit_button)
+
+            // Eenvoudige velden voorinvullen
+            existingEvent!!.let { event ->
+                nameTextField.setText(event.name)
+                locationTextField.setText(event.location)
+                descriptionTextField.setText(event.description)
+                selectedDate = event.date
+                dateTextField.setText("${event.date.dayOfMonth}-${event.date.monthValue}-${event.date.year}")
+                selectedType = event.type
+                selectedCommuneId = event.communeId
+            }
+        }
+
+        // Click events instellen op knoppen
         submitButton.setOnClickListener { handleFormSubmit() }
         cancelButton.setOnClickListener { finish() }
     }
 
     private fun setupCommuneDropdown() {
-
-        // Gemeentes ophalen uit tabel communes en opstellen in dropdown
         lifecycleScope.launch {
-            val communes = withContext(Dispatchers.IO) {
-                CommuneDao.findAll()
-            }
+            val communes = withContext(Dispatchers.IO) { CommuneDao.findAll() }
             val adapter = ArrayAdapter(
                 this@CreateEventPageActivity,
                 android.R.layout.simple_dropdown_item_1line,
@@ -100,28 +121,35 @@ class CreateEventPageActivity : AppCompatActivity() {
             communeTextField.setAdapter(adapter)
             communeTextField.setOnClickListener { communeTextField.showDropDown() }
 
-            // Wanneer een gemeente geselecteerd wordt, de id opslaan
             communeTextField.setOnItemClickListener { _, _, position, _ ->
                 selectedCommuneId = communes[position].id
+            }
+
+            // In edit mode de juiste gemeente voorinvullen nadat de lijst geladen is
+            if (isEditMode) {
+                val commune = communes.find { it.id == existingEvent!!.communeId }
+                communeTextField.setText(commune?.name ?: "", false)
             }
         }
     }
 
     private fun setupTypeDropdown() {
-        // Types ophalen uit enum en opstellen in dropdown
         val types = EventType.entries.map { it.name }
         val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, types)
         typeTextField.setAdapter(adapter)
         typeTextField.setOnClickListener { typeTextField.showDropDown() }
 
-        // Wanneer een type geselecteerd wordt, de enum waarde opslaan
         typeTextField.setOnItemClickListener { _, _, position, _ ->
             selectedType = EventType.entries[position]
+        }
+
+        // In edit mode het juiste type voorinvullen
+        if (isEditMode) {
+            typeTextField.setText(existingEvent!!.type.name, false)
         }
     }
 
     private fun setupDatePicker() {
-        // Datepicker tonene wanneer gebruiker op de datumveld klikt
         dateTextField.setOnClickListener {
             val calendar = Calendar.getInstance()
             DatePickerDialog(
@@ -140,7 +168,6 @@ class CreateEventPageActivity : AppCompatActivity() {
     private fun handleFormSubmit() {
         resetFormErrors()
 
-        // Controleer of alle velden correct zijn ingevuld
         var hasErrors = false
         if (!isNameValid()) hasErrors = true
         if (!isDateValid()) hasErrors = true
@@ -150,18 +177,15 @@ class CreateEventPageActivity : AppCompatActivity() {
         if (!isDescriptionValid()) hasErrors = true
         if (hasErrors) return
 
-        // Checken of sessie nog geldig is
         val currentAccount = SessionManager.loggedInAccount
         val accountId = currentAccount?.id
 
-        // Sessie verlopen? Breng gebruiker naar het login scherm
         if (accountId == null) {
             startActivity(Intent(this, LoginPageActivity::class.java))
             finish()
             return
         }
 
-        // Veldwaarden ophalen
         val name = nameTextField.text.toString()
         val description = descriptionTextField.text.toString()
         val location = locationTextField.text.toString()
@@ -169,32 +193,45 @@ class CreateEventPageActivity : AppCompatActivity() {
         val type = selectedType!!
         val communeId = selectedCommuneId!!
 
-        // Laadscherm tonen
         loadingScreen.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            // Event object aanmaken
-            val event = Event(
-                name = name,
-                description = description,
-                date = date,
-                location = location,
-                type = type,
-                communeId = communeId,
-                eventCreatorId = accountId
-            )
-
-            // Event opslaan in database
             withContext(Dispatchers.IO) {
                 try {
-                    EventDao.save(event)
+                    if (isEditMode) {
+                        // Bestaand event bijwerken
+                        EventDao.update(
+                            existingEvent!!.copy(
+                                name = name,
+                                description = description,
+                                date = date,
+                                location = location,
+                                type = type,
+                                communeId = communeId
+                            )
+                        )
+                    } else {
+                        // Nieuw event aanmaken
+                        EventDao.save(
+                            Event(
+                                name = name,
+                                description = description,
+                                date = date,
+                                location = location,
+                                type = type,
+                                communeId = communeId,
+                                eventCreatorId = accountId
+                            )
+                        )
+                    }
                     withContext(Dispatchers.Main) {
                         loadingScreen.visibility = View.GONE
-                        Toast.makeText(this@CreateEventPageActivity, "Evenement opgeslagen!", Toast.LENGTH_SHORT).show()
+                        val message = if (isEditMode) "Evenement bijgewerkt!" else "Evenement opgeslagen!"
+                        Toast.makeText(this@CreateEventPageActivity, message, Toast.LENGTH_SHORT).show()
                         finish()
                     }
                 } catch (e: Exception) {
-                    Log.e("CreateEvent", "Fout bij opslaan", e)
+                    Log.e("CreateEventPage", "Fout bij opslaan", e)
                     withContext(Dispatchers.Main) {
                         loadingScreen.visibility = View.GONE
                         Toast.makeText(this@CreateEventPageActivity, "Fout bij opslaan: ${e.message}", Toast.LENGTH_LONG).show()
@@ -205,7 +242,6 @@ class CreateEventPageActivity : AppCompatActivity() {
     }
 
     private fun resetFormErrors() {
-        // Alle foutstijlen en foutmeldingen resetten
         nameTextField.setBackgroundResource(R.drawable.form_input_field)
         dateTextField.setBackgroundResource(R.drawable.form_input_field)
         locationTextField.setBackgroundResource(R.drawable.form_input_field)

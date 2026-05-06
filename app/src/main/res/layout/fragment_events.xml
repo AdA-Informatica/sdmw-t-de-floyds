@@ -97,14 +97,6 @@
 
     </LinearLayout>
 
-    <Button
-            android:text="Naar event detail pagina (Tijdelijk)"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/btn_events_temp_button"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginBottom="20dp" />
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_events_list"
         android:layout_width="match_parent"

@@ -28,6 +28,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
 
     private lateinit var backButton: LinearLayout
     private lateinit var eventNameTextView: TextView
+    private lateinit var eventDescriptionTextView: TextView
     private lateinit var eventDateTextView: TextView
     private lateinit var eventLocationTextView: TextView
     private lateinit var eventExercisesList: LinearLayout
@@ -47,6 +48,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
         // Views ophalen.
         backButton = findViewById(R.id.ll_event_details_back_button)
         eventNameTextView = findViewById(R.id.tv_event_detail_page_event_name)
+        eventDescriptionTextView = findViewById(R.id.tv_event_details_page_information_description)
         eventDateTextView = findViewById(R.id.tv_event_details_page_information_tag_date)
         eventLocationTextView = findViewById(R.id.tv_event_details_page_information_tag_location)
         eventExercisesList = findViewById(R.id.ll_event_details_page_event_exercise_list)
@@ -67,6 +69,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
 
         // Event details instellen.
         eventNameTextView.text = event.name
+        eventDescriptionTextView.text = event.description
         eventDateTextView.text = event.date.toLocalDate().format(DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.forLanguageTag("nl-NL")))
         eventLocationTextView.text = event.location
 
@@ -94,6 +97,13 @@ class EventDetailsPageActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+
+        // Event onderdelen opnieuw laden.
+        loadEventExercises()
+    }
+
     private fun loadRegisterButtonState() = lifecycleScope.launch {
         // Registratie ophalen van account.
         val eventRegistration: EventRegistration? = withContext(Dispatchers.IO) {
@@ -109,6 +119,11 @@ class EventDetailsPageActivity : AppCompatActivity() {
     }
 
     private fun loadEventExercises() = lifecycleScope.launch {
+        // Loading state instellen.
+        eventExercisesList.removeAllViews()
+        noEventExercisesTextView.visibility = TextView.GONE
+        eventExercisesLoadingSpinner.visibility = ProgressBar.VISIBLE
+
         // Event onderdelen ophalen.
         val eventExercises = withContext(Dispatchers.IO) {
             EventExerciseDao.findAllByEventId(event.id!!)

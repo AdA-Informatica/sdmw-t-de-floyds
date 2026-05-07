@@ -1,5 +1,6 @@
 package com.jensboris.sdmw.ui.event
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -10,9 +11,11 @@ import androidx.lifecycle.lifecycleScope
 import com.jensboris.sdmw.R
 import com.jensboris.sdmw.dao.EventExerciseDao
 import com.jensboris.sdmw.dao.EventRegistrationDao
+import com.jensboris.sdmw.entity.AccountRole
 import com.jensboris.sdmw.entity.Event
 import com.jensboris.sdmw.entity.EventRegistration
 import com.jensboris.sdmw.service.SessionManager
+import com.jensboris.sdmw.ui.eventexercise.EventExerciseDetailPageActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -25,6 +28,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
 
     private lateinit var backButton: LinearLayout
     private lateinit var eventNameTextView: TextView
+    private lateinit var eventDescriptionTextView: TextView
     private lateinit var eventDateTextView: TextView
     private lateinit var eventLocationTextView: TextView
     private lateinit var eventExercisesList: LinearLayout
@@ -35,6 +39,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
     private lateinit var registerStateImageView: ImageView
     private lateinit var registeredStateImageView: ImageView
     private lateinit var registerButtonLoadingSpinner: ProgressBar
+    private lateinit var manageEventExercisesButton: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,6 +48,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
         // Views ophalen.
         backButton = findViewById(R.id.ll_event_details_back_button)
         eventNameTextView = findViewById(R.id.tv_event_detail_page_event_name)
+        eventDescriptionTextView = findViewById(R.id.tv_event_details_page_information_description)
         eventDateTextView = findViewById(R.id.tv_event_details_page_information_tag_date)
         eventLocationTextView = findViewById(R.id.tv_event_details_page_information_tag_location)
         eventExercisesList = findViewById(R.id.ll_event_details_page_event_exercise_list)
@@ -53,6 +59,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
         registerButtonTextView = findViewById(R.id.tv_event_details_register_button_text)
         registeredStateImageView = findViewById(R.id.iv_event_details_event_register_button_registered_state)
         registerButtonLoadingSpinner = findViewById(R.id.event_details_register_button_loading_spinner)
+        manageEventExercisesButton = findViewById(R.id.ll_event_details_manage_event_exercises_button)
 
         // Back button functionaliteit.
         backButton.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
@@ -62,6 +69,7 @@ class EventDetailsPageActivity : AppCompatActivity() {
 
         // Event details instellen.
         eventNameTextView.text = event.name
+        eventDescriptionTextView.text = event.description
         eventDateTextView.text = event.date.toLocalDate().format(DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.forLanguageTag("nl-NL")))
         eventLocationTextView.text = event.location
 
@@ -75,6 +83,25 @@ class EventDetailsPageActivity : AppCompatActivity() {
         registerButton.setOnClickListener {
             handleRegisterButtonClick()
         }
+
+        // Event onderdelen beheren knop alleen tonen als gebruiker een gemeente is.
+        if (SessionManager.loggedInAccount?.role == AccountRole.COMMUNE) {
+            manageEventExercisesButton.visibility = LinearLayout.VISIBLE
+
+            // Klik event instellen voor beheren van event onderdelen.
+            manageEventExercisesButton.setOnClickListener {
+                startActivity(Intent(this, EventExerciseDetailPageActivity::class.java).apply {
+                    putExtra("event", event)
+                })
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        // Event onderdelen opnieuw laden.
+        loadEventExercises()
     }
 
     private fun loadRegisterButtonState() = lifecycleScope.launch {
@@ -92,6 +119,11 @@ class EventDetailsPageActivity : AppCompatActivity() {
     }
 
     private fun loadEventExercises() = lifecycleScope.launch {
+        // Loading state instellen.
+        eventExercisesList.removeAllViews()
+        noEventExercisesTextView.visibility = TextView.GONE
+        eventExercisesLoadingSpinner.visibility = ProgressBar.VISIBLE
+
         // Event onderdelen ophalen.
         val eventExercises = withContext(Dispatchers.IO) {
             EventExerciseDao.findAllByEventId(event.id!!)

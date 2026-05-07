@@ -1,5 +1,6 @@
 package com.jensboris.sdmw.entity
 
+import java.io.Serializable
 import java.time.LocalTime
 
 data class EventExercise(
@@ -7,4 +8,4 @@ data class EventExercise(
     val name: String,
     val time: LocalTime,
     val eventId: Int,
-)
+) : Serializable

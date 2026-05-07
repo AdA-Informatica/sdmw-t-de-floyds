@@ -34,7 +34,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter_medium"
-                    android:textColor="#fff"
+                    android:textColor="#767676"
                     android:layout_marginStart="10dp"
                     android:textSize="16sp" />
 
@@ -177,48 +177,81 @@
         </LinearLayout>
 
         <LinearLayout
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:id="@+id/ll_event_details_event_register_button"
-                android:background="@drawable/event_details_register_button_background"
-                android:gravity="center"
-                android:paddingVertical="12dp"
                 android:layout_marginBottom="40dp">
 
-            <ImageView
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    app:srcCompat="@drawable/circle_check_icon"
-                    android:id="@+id/iv_event_details_event_register_button_registered_state"
-                    android:layout_marginEnd="10dp"
-                    android:visibility="gone" />
+            <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:paddingVertical="12dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/event_details_manage_event_exercises_button_background"
+                    android:id="@+id/ll_event_details_manage_event_exercises_button"
+                    android:visibility="gone">
 
-            <ImageView
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    app:srcCompat="@drawable/user_add_icon"
-                    android:id="@+id/iv_event_details_event_register_button_register_state"
-                    android:layout_marginEnd="10dp"
-                    android:visibility="gone" />
+                <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        app:srcCompat="@drawable/settings_icon"
+                        android:layout_marginEnd="10dp" />
 
-            <TextView
-                    android:text="@string/event_details_event_register_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/tv_event_details_register_button_text"
-                    android:textColor="#fff"
-                    android:fontFamily="@font/inter_medium"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
+                <TextView
+                        android:text="@string/event_details_event_manage_event_exercises_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#248F63"
+                        android:fontFamily="@font/inter_medium"
+                        android:textSize="16sp" />
+            </LinearLayout>
 
-            <ProgressBar
-                    style="@android:style/Widget.Holo.Light.ProgressBar"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:id="@+id/event_details_register_button_loading_spinner"
-                    android:visibility="visible" />
+            <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:id="@+id/ll_event_details_event_register_button"
+                    android:background="@drawable/event_details_register_button_background"
+                    android:gravity="center"
+                    android:paddingVertical="12dp">
+
+                <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        app:srcCompat="@drawable/circle_check_icon"
+                        android:id="@+id/iv_event_details_event_register_button_registered_state"
+                        android:layout_marginEnd="10dp"
+                        android:visibility="gone" />
+
+                <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        app:srcCompat="@drawable/user_add_icon"
+                        android:id="@+id/iv_event_details_event_register_button_register_state"
+                        android:layout_marginEnd="10dp"
+                        android:visibility="gone" />
+
+                <TextView
+                        android:text="@string/event_details_event_register_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/tv_event_details_register_button_text"
+                        android:textColor="#fff"
+                        android:fontFamily="@font/inter_medium"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                <ProgressBar
+                        style="@android:style/Widget.Holo.Light.ProgressBar"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:id="@+id/event_details_register_button_loading_spinner"
+                        android:visibility="visible" />
+
+            </LinearLayout>
         </LinearLayout>
 
     </LinearLayout>

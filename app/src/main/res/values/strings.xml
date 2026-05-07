@@ -80,6 +80,21 @@
     <string name="event_details_event_exercises_list_no_event_exercises">Er zijn nog geen programma onderdelen beschikbaar. Kom later terug!</string>
     <string name="event_details_event_register_button">Inschrijven</string>
     <string name="event_details_event_register_button_registered">Ingeschreven</string>
+    <string name="event_details_event_manage_event_exercises_button">Onderdelen beheren</string>
+
+    <!-- Event exercises details page -->
+    <string name="event_exercise_details_back_button">Terug</string>
+    <string name="event_exercise_details_heading">Onderdelen beheren</string>
+    <string name="event_exercise_details_heading_event_placeholder">Sportdag voor jongeren</string>
+    <string name="event_exercise_details_form_heading">Nieuw onderdeel</string>
+    <string name="event_exercise_details_form_time_hint">Tijd (bv: 14:00)</string>
+    <string name="event_exercise_details_form_title_hint">Titel onderdeel</string>
+    <string name="event_exercise_details_form_submit_button">Toevoegen</string>
+    <string name="event_exercise_details_form_empty_field_error">*Dit veld is verplicht*</string>
+    <string name="event_exercise_details_form_time_format_field_error">*Geen geldig tijd formaat*</string>
+    <string name="event_exercise_details_exercises_list_heading">Huidige onderdelen</string>
+    <string name="event_exercise_details_exercises_list_heading_with_count">Huidige onderdelen (%1$d)</string>
+    <string name="event_exercise_details_exercises_list_no_exercises">Er zijn nog geen onderdelen.</string>
 
     <!-- Profile page -->
     <string name="profile_page_heading_header">Profiel</string>
@@ -92,5 +107,7 @@
     <string name="profile_page_list_item_signed_up_event_location_placeholder">Roosendaal</string>
     <string name="profile_page_signed_up_events_header">Ingeschreven events</string>
     <string name="profile_page_signed_up_events_no_event">Je hebt je nog nergens voor ingeschreven!</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

@@ -14,9 +14,11 @@
             android:supportsRtl="true"
             android:theme="@style/Theme.SDMW">
         <activity
+                android:name=".ui.eventexercise.EventExerciseDetailPageActivity"
+                android:exported="false" />
+        <activity
                 android:name=".ui.event.EventDetailsPageActivity"
-                android:exported="true" >
-        </activity>
+                android:exported="true"></activity>
         <activity
                 android:name=".ui.MainActivity"
                 android:exported="true" />

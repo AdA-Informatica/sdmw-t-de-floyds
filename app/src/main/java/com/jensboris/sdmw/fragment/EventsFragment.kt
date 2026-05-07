@@ -40,9 +40,11 @@ class EventsFragment : Fragment() {
     private lateinit var filterButton: CardView
     private lateinit var adapter: EventsAdapter
 
+    // Volledige lijst van events en gemeentes voor het filteren
     private var allEvents: List<Event> = emptyList()
     private var communeNames: Map<Int, String> = emptyMap()
 
+    // Actieve filters
     private var activeTypes: Set<EventType> = emptySet()
     private var activeDateFrom: LocalDateTime? = null
     private var activeDateTo: LocalDateTime? = null
@@ -58,11 +60,13 @@ class EventsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Views ophalen
         recyclerView = view.findViewById(R.id.rv_events_list)
         searchTextField = view.findViewById(R.id.et_events_search)
         addButton = view.findViewById(R.id.cv_events_add_button)
         filterButton = view.findViewById(R.id.cv_events_filter_button)
 
+        // Adapter instellen
         adapter = EventsAdapter(
             events = emptyList(),
             communeNames = emptyMap(),
@@ -97,9 +101,11 @@ class EventsFragment : Fragment() {
             },
         )
 
+        // RecyclerView instellen
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
         recyclerView.adapter = adapter
 
+        // AddButton om events toe te voegen alleen voor de rol COMMUNE beschikbaar
         if (SessionManager.loggedInAccount?.role == AccountRole.COMMUNE) {
             addButton.setOnClickListener {
                 startActivity(Intent(requireContext(), CreateEventPageActivity::class.java))
@@ -108,18 +114,21 @@ class EventsFragment : Fragment() {
             addButton.visibility = View.GONE
         }
 
+        // Filter knop click event instellen
         filterButton.setOnClickListener {
             showFilterDialog()
         }
 
+        // Zoekbalk instellen
         searchTextField.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {}
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                // Live filteren op event titel of gemeente
                 applyFilters(s.toString())
             }
         })
-
+        // Events en gemeentes laden uit de database
         loadData()
     }
 
@@ -130,9 +139,11 @@ class EventsFragment : Fragment() {
 
     private fun loadData() {
         lifecycleScope.launch {
+            // Events en communes ophalen
             val events = withContext(Dispatchers.IO) { EventDao.findAll() }
             val communes = withContext(Dispatchers.IO) { CommuneDao.findAll() }
 
+            // Communes omzetten naar een map van id's en hier de name uit pakken
             communeNames = communes.mapNotNull { commune ->
                 commune.id?.let { it to commune.name }
             }.toMap()
@@ -147,6 +158,7 @@ class EventsFragment : Fragment() {
         val dialogView = LayoutInflater.from(requireContext())
             .inflate(R.layout.dialog_events_filter, null)
 
+        // Checkboxes ophalen
         val cbGastles = dialogView.findViewById<CheckBox>(R.id.cb_filter_type_gastles)
         val cbBeleefDag = dialogView.findViewById<CheckBox>(R.id.cb_filter_type_beleef_dag)
         val cbMdtMissie = dialogView.findViewById<CheckBox>(R.id.cb_filter_type_mdt_missie)
@@ -154,6 +166,7 @@ class EventsFragment : Fragment() {
         val etDateFrom = dialogView.findViewById<EditText>(R.id.et_filter_date_from)
         val etDateTo = dialogView.findViewById<EditText>(R.id.et_filter_date_to)
 
+        // Huidige filters instellen op de checkboxes
         cbGastles.isChecked = activeTypes.contains(EventType.GASTLES)
         cbBeleefDag.isChecked = activeTypes.contains(EventType.BELEEF_DAG)
         cbMdtMissie.isChecked = activeTypes.contains(EventType.MDT_MISSIE)

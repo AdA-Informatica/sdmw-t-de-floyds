@@ -4,11 +4,17 @@ import com.jensboris.sdmw.entity.Event
 import com.jensboris.sdmw.entity.EventType
 import com.jensboris.sdmw.service.DatabaseConnectionProvider
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeFormatterBuilder
+import java.time.temporal.ChronoField
 
 object EventDao {
 
-    private val SAVE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+    private val formatter = DateTimeFormatterBuilder()
+        .appendPattern("yyyy-MM-dd HH:mm:ss")
+        .optionalStart()
+        .appendFraction(ChronoField.NANO_OF_SECOND, 0, 9, true)
+        .optionalEnd()
+        .toFormatter()
 
     fun save(event: Event) {
         DatabaseConnectionProvider.provide().use { connection ->
@@ -17,7 +23,7 @@ object EventDao {
             ).use { statement ->
                 statement.setString(1, event.name)
                 statement.setString(2, event.description)
-                statement.setString(3, event.date.format(SAVE_FORMATTER))
+                statement.setString(3, event.date.format(formatter))
                 statement.setString(4, event.location)
                 statement.setString(5, event.type.name)
                 statement.setInt(6, event.communeId)
@@ -86,7 +92,7 @@ object EventDao {
             ).use { statement ->
                 statement.setString(1, event.name)
                 statement.setString(2, event.description)
-                statement.setString(3, event.date.format(SAVE_FORMATTER))
+                statement.setString(3, event.date.format(formatter))
                 statement.setString(4, event.location)
                 statement.setString(5, event.type.name)
                 statement.setInt(6, event.communeId)
@@ -97,6 +103,10 @@ object EventDao {
     }
 
     fun delete(eventId: Int) {
+        // Ontkoppel badges zodat ze niet verwijderd worden als het event wordt verwijderd
+        BadgeDao.detachFromEvent(eventId)
+
+        // Verwijder het event
         DatabaseConnectionProvider.provide().use { connection ->
             connection.prepareStatement("DELETE FROM event WHERE id = ?").use { statement ->
                 statement.setInt(1, eventId)

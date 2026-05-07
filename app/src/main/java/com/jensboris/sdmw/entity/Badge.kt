@@ -4,6 +4,5 @@ data class Badge(
     val id: Int? = null,
     val name: String,
     val accountId: Int,
-    val eventId: Int,
+    val eventId: Int?,
 )
-

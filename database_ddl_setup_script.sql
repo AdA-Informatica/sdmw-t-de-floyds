@@ -45,7 +45,7 @@ CREATE TABLE badge (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(30) NOT NULL,
     account_id INT NOT NULL,
-    event_id INT NOT NULL
+    event_id INT NULL
 );
 
 CREATE TABLE event_presence (

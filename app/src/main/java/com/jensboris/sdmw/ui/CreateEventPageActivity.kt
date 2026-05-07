@@ -39,7 +39,7 @@ class CreateEventPageActivity : AppCompatActivity() {
     private lateinit var typeTextField: AutoCompleteTextView
     private lateinit var descriptionTextField: EditText
     private lateinit var submitButton: Button
-    private lateinit var cancelButton: LinearLayout
+    private lateinit var backButton: LinearLayout
     private lateinit var loadingScreen: RelativeLayout
 
     private lateinit var nameErrorTextView: TextView
@@ -69,7 +69,7 @@ class CreateEventPageActivity : AppCompatActivity() {
         typeTextField = findViewById(R.id.actv_create_event_page_form_type)
         descriptionTextField = findViewById(R.id.et_create_event_page_form_description)
         submitButton = findViewById(R.id.btn_create_event_page_submit_button)
-        cancelButton = findViewById(R.id.ll_create_event_page_cancel_button)
+        backButton = findViewById(R.id.ll_create_event_page_cancel_button)
         loadingScreen = findViewById(R.id.rl_create_event_page_loading_screen)
 
         // Foutmeldingen ophalen
@@ -107,10 +107,12 @@ class CreateEventPageActivity : AppCompatActivity() {
 
         // Click events instellen op knoppen
         submitButton.setOnClickListener { handleFormSubmit() }
-        cancelButton.setOnClickListener { finish() }
+        backButton.setOnClickListener { finish() }
     }
 
     private fun setupCommuneDropdown() {
+
+        // Gemeentes ophalen uit tabel communes en opstellen in dropdown
         lifecycleScope.launch {
             val communes = withContext(Dispatchers.IO) { CommuneDao.findAll() }
             val adapter = ArrayAdapter(
@@ -121,6 +123,7 @@ class CreateEventPageActivity : AppCompatActivity() {
             communeTextField.setAdapter(adapter)
             communeTextField.setOnClickListener { communeTextField.showDropDown() }
 
+            // Wanneer een gemeente geselecteerd wordt, de id opslaan
             communeTextField.setOnItemClickListener { _, _, position, _ ->
                 selectedCommuneId = communes[position].id
             }
@@ -134,11 +137,13 @@ class CreateEventPageActivity : AppCompatActivity() {
     }
 
     private fun setupTypeDropdown() {
+        // Types ophalen uit enum en opstellen in dropdown
         val types = EventType.entries.map { it.name }
         val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, types)
         typeTextField.setAdapter(adapter)
         typeTextField.setOnClickListener { typeTextField.showDropDown() }
 
+        // Wanneer een type geselecteerd wordt, de enum waarde opslaan
         typeTextField.setOnItemClickListener { _, _, position, _ ->
             selectedType = EventType.entries[position]
         }
@@ -150,6 +155,7 @@ class CreateEventPageActivity : AppCompatActivity() {
     }
 
     private fun setupDatePicker() {
+        // Datepicker tonen wanneer gebruiker op de datumveld klikt
         dateTextField.setOnClickListener {
             val calendar = Calendar.getInstance()
             DatePickerDialog(
@@ -168,6 +174,7 @@ class CreateEventPageActivity : AppCompatActivity() {
     private fun handleFormSubmit() {
         resetFormErrors()
 
+        // Controleer of alle velden correct zijn ingevuld
         var hasErrors = false
         if (!isNameValid()) hasErrors = true
         if (!isDateValid()) hasErrors = true
@@ -177,15 +184,18 @@ class CreateEventPageActivity : AppCompatActivity() {
         if (!isDescriptionValid()) hasErrors = true
         if (hasErrors) return
 
+        // Checken of sessie nog geldig is
         val currentAccount = SessionManager.loggedInAccount
         val accountId = currentAccount?.id
 
+        // Sessie verlopen? Breng gebruiker naar het login scherm
         if (accountId == null) {
             startActivity(Intent(this, LoginPageActivity::class.java))
             finish()
             return
         }
 
+        // Veldwaarden ophalen
         val name = nameTextField.text.toString()
         val description = descriptionTextField.text.toString()
         val location = locationTextField.text.toString()
@@ -193,6 +203,7 @@ class CreateEventPageActivity : AppCompatActivity() {
         val type = selectedType!!
         val communeId = selectedCommuneId!!
 
+        // Laadscherm tonen
         loadingScreen.visibility = View.VISIBLE
 
         lifecycleScope.launch {
@@ -242,6 +253,7 @@ class CreateEventPageActivity : AppCompatActivity() {
     }
 
     private fun resetFormErrors() {
+        // Alle foutstijlen en foutmeldingen resetten
         nameTextField.setBackgroundResource(R.drawable.form_input_field)
         dateTextField.setBackgroundResource(R.drawable.form_input_field)
         locationTextField.setBackgroundResource(R.drawable.form_input_field)

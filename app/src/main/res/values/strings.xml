@@ -81,6 +81,7 @@
     <string name="event_details_event_register_button">Inschrijven</string>
     <string name="event_details_event_register_button_registered">Ingeschreven</string>
     <string name="event_details_event_manage_event_exercises_button">Onderdelen beheren</string>
+    <string name="event_details_presence_overview_button">Aanwezigheid beheren</string>
 
     <!-- Event exercises details page -->
     <string name="event_exercise_details_back_button">Terug</string>
@@ -107,6 +108,14 @@
     <string name="profile_page_list_item_signed_up_event_location_placeholder">Roosendaal</string>
     <string name="profile_page_signed_up_events_header">Ingeschreven events</string>
     <string name="profile_page_signed_up_events_no_event">Je hebt je nog nergens voor ingeschreven!</string>
+
+    <!-- Event attendance page -->
+    <string name="event_presence_page_subheading">Zet deelnemers op aanwezig of afwezig</string>
+    <string name="event_presence_label_present">Aanwezig</string>
+    <string name="event_presence_label_absent">Afwezig</string>
+    <string name="event_presence_no_participants">Er zijn nog geen deelnemers aangemeld voor dit event.</string>
+    <string name="event_presence_save_button">Aanwezigheid opslaan</string>
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

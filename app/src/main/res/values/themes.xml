@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.SDMW" parent="Theme.AppCompat.Light.NoActionBar" />
+
+    <style name="DarkAlertDialog" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="backgroundColor">@color/surface_color</item>
+        <item name="colorPrimary">@color/accent_green_color</item>
+    </style>
 </resources>

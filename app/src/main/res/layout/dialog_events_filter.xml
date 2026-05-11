@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/surface_color">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="alkdajdhjawhdjkahdjkahwd" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/events_filter_type_label"
+        android:textColor="#fff"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="16sp"
+        android:layout_marginBottom="10dp" />
+
+    <CheckBox
+        android:id="@+id/cb_filter_type_gastles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/event_type_gastles"
+        android:textColor="#fff"
+        android:fontFamily="@font/inter_medium"
+        android:buttonTint="#238F63" />
+
+    <CheckBox
+        android:id="@+id/cb_filter_type_beleef_dag"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/event_type_beleef_dag"
+        android:textColor="#fff"
+        android:fontFamily="@font/inter_medium"
+        android:buttonTint="#238F63" />
+
+    <CheckBox
+        android:id="@+id/cb_filter_type_mdt_missie"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/event_type_mdt_missie"
+        android:textColor="#fff"
+        android:fontFamily="@font/inter_medium"
+        android:buttonTint="#238F63" />
+
+    <CheckBox
+        android:id="@+id/cb_filter_type_sociale_missie"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/event_type_sociale_missie"
+        android:textColor="#fff"
+        android:fontFamily="@font/inter_medium"
+        android:buttonTint="#238F63"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/events_filter_date_label"
+        android:textColor="#fff"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="16sp"
+        android:layout_marginBottom="10dp" />
+
+    <EditText
+        android:id="@+id/et_filter_date_from"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="none"
+        android:focusable="false"
+        android:clickable="true"
+        android:background="@drawable/form_input_field"
+        android:hint="@string/events_filter_date_from_hint"
+        android:textColorHint="#8A8A8A"
+        android:padding="15dp"
+        android:textSize="14sp"
+        android:fontFamily="@font/inter_medium"
+        android:textColor="#fff"
+        android:layout_marginBottom="10dp" />
+
+    <EditText
+        android:id="@+id/et_filter_date_to"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="none"
+        android:focusable="false"
+        android:clickable="true"
+        android:background="@drawable/form_input_field"
+        android:hint="@string/events_filter_date_to_hint"
+        android:textColorHint="#8A8A8A"
+        android:padding="15dp"
+        android:textSize="14sp"
+        android:fontFamily="@font/inter_medium"
+        android:textColor="#fff"
+        android:layout_marginBottom="20dp" />
+
+</LinearLayout>

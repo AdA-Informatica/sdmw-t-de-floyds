@@ -103,14 +103,38 @@ object EventDao {
     }
 
     fun delete(eventId: Int) {
-        // Ontkoppel badges zodat ze niet verwijderd worden als het event wordt verwijderd
-        BadgeDao.detachFromEvent(eventId)
-
-        // Verwijder het event
         DatabaseConnectionProvider.provide().use { connection ->
-            connection.prepareStatement("DELETE FROM event WHERE id = ?").use { statement ->
-                statement.setInt(1, eventId)
-                statement.executeUpdate()
+            try {
+                connection.autoCommit = false
+
+                BadgeDao.detachFromEvent(eventId)
+
+                connection.prepareStatement("DELETE FROM event_presence WHERE event_id = ?").use { statement ->
+                    statement.setInt(1, eventId)
+                    statement.executeUpdate()
+                }
+
+                connection.prepareStatement("DELETE FROM event_registration WHERE event_id = ?").use { statement ->
+                    statement.setInt(1, eventId)
+                    statement.executeUpdate()
+                }
+
+                connection.prepareStatement("DELETE FROM event_exercise WHERE event_id = ?").use { statement ->
+                    statement.setInt(1, eventId)
+                    statement.executeUpdate()
+                }
+
+                connection.prepareStatement("DELETE FROM event WHERE id = ?").use { statement ->
+                    statement.setInt(1, eventId)
+                    statement.executeUpdate()
+                }
+
+                connection.commit()
+            } catch (e: Exception) {
+                connection.rollback()
+                throw e
+            } finally {
+                connection.autoCommit = true
             }
         }
     }

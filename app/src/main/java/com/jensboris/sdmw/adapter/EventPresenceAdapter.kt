@@ -36,7 +36,6 @@ class EventPresenceAdapter(
         holder.avatarTextView.text = participant.name.first().uppercaseChar().toString()
         holder.nameTextView.text = participant.name
 
-        // Remove listener to prevent triggering while binding
         holder.presentCheckBox.setOnCheckedChangeListener(null)
         holder.presentCheckBox.isChecked = isPresent
         updateStatusLabel(holder, isPresent)

@@ -14,7 +14,6 @@ object EventRegistrationDao {
         val eventRegistrations = mutableListOf<EventRegistration>()
 
         DatabaseConnectionProvider.provide().use { connection ->
-            // Id toegevoegd aan de SELECT zodat we weten welk event het is
             val sql = "SELECT event.id, event.name, event.location, event.description, event.date, event.type, event.commune_id, event.event_creator_id FROM event_registration INNER JOIN event ON event_registration.event_id = event.id WHERE event_registration.account_id = ?"
             connection.prepareStatement(sql).use { statement ->
                 statement.setInt(1, account.id!!)

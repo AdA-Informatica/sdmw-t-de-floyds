@@ -130,7 +130,13 @@
     <string name="event_presence_no_participants">Er zijn nog geen deelnemers aangemeld voor dit event.</string>
     <string name="event_presence_save_button">Aanwezigheid opslaan</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <!-- Dialogs -->
+    <string name="dialog_delete_event_title">Event verwijderen</string>
+    <string name="dialog_delete_event_message">Weet je zeker dat je \'%1$s\' wilt verwijderen?</string>
+    <string name="dialog_delete_event_positive">Verwijderen</string>
+    <string name="dialog_delete_event_negative">Annuleren</string>
+    <string name="dialog_filter_title">Filteren</string>
+    <string name="dialog_filter_positive">Toepassen</string>
+    <string name="dialog_filter_negative">Reset</string>
 
 </resources>

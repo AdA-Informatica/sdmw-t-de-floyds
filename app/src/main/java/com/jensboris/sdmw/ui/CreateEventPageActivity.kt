@@ -69,7 +69,7 @@ class CreateEventPageActivity : AppCompatActivity() {
         typeTextField = findViewById(R.id.actv_create_event_page_form_type)
         descriptionTextField = findViewById(R.id.et_create_event_page_form_description)
         submitButton = findViewById(R.id.btn_create_event_page_submit_button)
-        backButton = findViewById(R.id.ll_create_event_page_cancel_button)
+        backButton = findViewById(R.id.ll_create_event_page_back_button)
         loadingScreen = findViewById(R.id.rl_create_event_page_loading_screen)
 
         // Foutmeldingen ophalen

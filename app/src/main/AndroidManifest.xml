@@ -14,7 +14,7 @@
             android:supportsRtl="true"
             android:theme="@style/Theme.SDMW">
         <activity
-                android:name=".ui.event.AttendancePageActivity"
+                android:name=".ui.event.EventPresenceActivity"
                 android:exported="false" />
         <activity
                 android:name=".ui.eventexercise.EventExerciseDetailPageActivity"

@@ -182,7 +182,6 @@
                 android:layout_height="match_parent"
                 android:layout_marginBottom="40dp">
 
-            <!-- Presence Overview Button -->
             <LinearLayout
                     android:orientation="horizontal"
                     android:layout_width="match_parent"

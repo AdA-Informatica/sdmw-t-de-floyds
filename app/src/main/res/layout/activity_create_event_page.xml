@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -17,6 +18,30 @@
             android:orientation="vertical"
             android:layout_marginTop="30dp"
             android:padding="20dp">
+
+            <LinearLayout
+                android:id="@+id/ll_create_event_page_back_button"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="15dp">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="50dp"
+                    app:srcCompat="@drawable/arrow_left_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/event_details_back_button"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#767676"
+                    android:layout_marginStart="10dp"
+                    android:textSize="16sp" />
+
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -290,28 +315,6 @@
                 android:textColor="#fff"
                 android:textAllCaps="false"
                 android:layout_marginBottom="15dp" />
-
-            <LinearLayout
-                android:id="@+id/ll_create_event_page_cancel_button"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/create_event_page_form_cancel_first_part"
-                    android:textColor="#8A8A8A"
-                    android:layout_marginEnd="5dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/create_event_page_form_cancel_second_part"
-                    android:textColor="#238F63" />
-
-            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>

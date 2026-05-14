@@ -172,13 +172,7 @@
         android:background="@drawable/event_details_register_button_background"
         android:paddingVertical="14dp"
         android:layout_marginTop="12dp"
-        android:visibility="gone">
-
-        <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:layout_marginEnd="10dp"
-            app:srcCompat="@drawable/user_check" />
+        android:visibility="visible">
 
         <TextView
             android:layout_width="wrap_content"

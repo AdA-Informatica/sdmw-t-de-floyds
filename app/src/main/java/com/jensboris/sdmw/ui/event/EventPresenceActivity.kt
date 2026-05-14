@@ -20,7 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class AttendancePageActivity : AppCompatActivity() {
+class EventPresenceActivity : AppCompatActivity() {
 
     private lateinit var event: Event
 
@@ -41,6 +41,7 @@ class AttendancePageActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_attendance_page)
 
+        // UI elementen koppelen
         backButton = findViewById(R.id.ll_event_presence_back_button)
         eventNameTextView = findViewById(R.id.tv_event_presence_event_name)
         presentCountTextView = findViewById(R.id.tv_event_presence_present_count)
@@ -51,6 +52,7 @@ class AttendancePageActivity : AppCompatActivity() {
         saveButton = findViewById(R.id.ll_event_presence_save_button)
         saveLoadingSpinner = findViewById(R.id.event_presence_save_loading_spinner)
 
+        // Event ophalen uit de intent Android 13+ check
         val serializableEvent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             intent.getSerializableExtra("event", Event::class.java)
         } else {
@@ -66,9 +68,11 @@ class AttendancePageActivity : AppCompatActivity() {
             return
         }
 
+        // Terugknop en lijstinstellingen
         backButton.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         recyclerView.layoutManager = LinearLayoutManager(this)
 
+        // Gegevens laden
         loadParticipants()
 
         saveButton.setOnClickListener {
@@ -79,6 +83,7 @@ class AttendancePageActivity : AppCompatActivity() {
     private fun loadParticipants() = lifecycleScope.launch {
         val eventId = event.id ?: return@launch
 
+        // UI klaarmaken voor laden
         loadingSpinner.visibility = ProgressBar.VISIBLE
         recyclerView.visibility = RecyclerView.GONE
         emptyTextView.visibility = TextView.GONE
@@ -87,6 +92,7 @@ class AttendancePageActivity : AppCompatActivity() {
         val fetchedParticipants: List<Account>
         val fetchedPresences: List<EventPresence>
 
+        // Data ophalen uit de database
         withContext(Dispatchers.IO) {
             fetchedParticipants = AccountDao.findAllByEventId(eventId)
             fetchedPresences = EventPresenceDao.findAllByEventId(eventId)
@@ -95,6 +101,7 @@ class AttendancePageActivity : AppCompatActivity() {
         participants.clear()
         participants.addAll(fetchedParticipants)
 
+        // Aanwezigheid in kaart brengen
         presenceMap.clear()
         participants.forEach { presenceMap[it.id!!] = false }
         fetchedPresences.forEach { presenceMap[it.accountId] = it.present }
@@ -104,6 +111,7 @@ class AttendancePageActivity : AppCompatActivity() {
         if (participants.isEmpty()) {
             emptyTextView.visibility = TextView.VISIBLE
         } else {
+            // Lijst vullen met deelnemers
             val adapter = EventPresenceAdapter(participants, presenceMap)
             adapter.onPresenceChanged = { updateCounts() }
             recyclerView.adapter = adapter
@@ -114,6 +122,7 @@ class AttendancePageActivity : AppCompatActivity() {
     }
 
     private fun updateCounts() {
+        // Tellers op het scherm bijwerken
         val presentCount = presenceMap.values.count { it }
         val absentCount = presenceMap.values.count { !it }
         presentCountTextView.text = presentCount.toString()
@@ -126,6 +135,7 @@ class AttendancePageActivity : AppCompatActivity() {
         saveButton.isClickable = false
         saveLoadingSpinner.visibility = ProgressBar.VISIBLE
 
+        // Data omzetten naar objecten voor opslag
         val presences = presenceMap.map { (accountId, present) ->
             EventPresence(
                 present = present,
@@ -134,6 +144,7 @@ class AttendancePageActivity : AppCompatActivity() {
             )
         }
 
+        // Alles opslaan in de database
         withContext(Dispatchers.IO) {
             EventPresenceDao.saveAll(presences)
         }

@@ -125,21 +125,19 @@ class EventDetailsPageActivity : AppCompatActivity() {
 
         val isRegistered = eventRegistration != null
 
-        // 1. Update Inschrijf-knop UI.
         if (isRegistered) {
             showRegisteredButtonState()
         } else {
             showRegisterButtonState()
         }
 
-        // 2. Update Attendance-knop visibility.
-        // MONITOR of COMMUNE mogen de presentielijst ALTIJD zien.
+        // MONITOR of COMMUNE mogen de presentielijst zien
         val canManageAttendance = (user.role == AccountRole.MONITOR || user.role == AccountRole.COMMUNE)
 
         attendanceButton.visibility = if (canManageAttendance) View.VISIBLE else View.GONE
         if (canManageAttendance) {
             attendanceButton.setOnClickListener {
-                startActivity(Intent(this@EventDetailsPageActivity, AttendancePageActivity::class.java).apply {
+                startActivity(Intent(this@EventDetailsPageActivity, EventPresenceActivity::class.java).apply {
                     putExtra("event", event)
                 })
             }

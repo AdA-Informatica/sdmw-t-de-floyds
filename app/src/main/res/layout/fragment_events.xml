@@ -46,7 +46,7 @@
         android:paddingEnd="20dp"
         android:layout_marginBottom="20dp">
 
-        <EditText
+        <AutoCompleteTextView
             android:id="@+id/et_events_search"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -59,7 +59,8 @@
             android:padding="15dp"
             android:textColor="#fff"
             android:textColorHint="#8A8A8A"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            android:completionThreshold="1" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cv_events_add_button"
@@ -100,7 +101,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_events_list"
         android:layout_width="match_parent"
-        android:layout_height="417dp"
+        android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingStart="20dp"

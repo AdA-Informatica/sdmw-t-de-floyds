@@ -6,6 +6,7 @@ import com.jensboris.sdmw.entity.EventRegistration
 import com.jensboris.sdmw.entity.EventType
 import com.jensboris.sdmw.service.DatabaseConnectionProvider
 import java.time.LocalDateTime
+import java.time.ZoneId
 
 object EventRegistrationDao {
 
@@ -13,7 +14,7 @@ object EventRegistrationDao {
         val eventRegistrations = mutableListOf<EventRegistration>()
 
         DatabaseConnectionProvider.provide().use { connection ->
-            val sql = "SELECT event.name, event.location, event.description, event.date, event.type, event.commune_id, event.event_creator_id FROM event_registration INNER JOIN event ON event_registration.event_id = event.id WHERE event_registration.account_id = ?"
+            val sql = "SELECT event.id, event.name, event.location, event.description, event.date, event.type, event.commune_id, event.event_creator_id FROM event_registration INNER JOIN event ON event_registration.event_id = event.id WHERE event_registration.account_id = ?"
             connection.prepareStatement(sql).use { statement ->
                 statement.setInt(1, account.id!!)
 
@@ -21,13 +22,16 @@ object EventRegistrationDao {
                     while (result.next()) {
                         val eventRegistration = EventRegistration(
                             event = Event(
+                                id = result.getInt("id"), // Nu gevuld!
                                 name = result.getString("name"),
                                 location = result.getString("location"),
-                                description = "",
-                                date = LocalDateTime.now(),
-                                type = EventType.SOCIALE_MISSIE,
-                                communeId = -1,
-                                eventCreatorId = -1,
+                                description = result.getString("description"),
+                                date = result.getTimestamp("date").toInstant()
+                                    .atZone(ZoneId.systemDefault())
+                                    .toLocalDateTime(),
+                                type = EventType.valueOf(result.getString("type")),
+                                communeId = result.getInt("commune_id"),
+                                eventCreatorId = result.getInt("event_creator_id"),
                             ),
                             account = account
                         )
@@ -42,10 +46,12 @@ object EventRegistrationDao {
     }
 
     fun findByEventAndAccount(event: Event, account: Account): EventRegistration? {
+        val eventId = event.id ?: return null // Extra check
+
         DatabaseConnectionProvider.provide().use { connection ->
             val sql = "SELECT * FROM event_registration WHERE event_id = ? AND account_id = ?"
             connection.prepareStatement(sql).use { statement ->
-                statement.setInt(1, event.id!!)
+                statement.setInt(1, eventId)
                 statement.setInt(2, account.id!!)
 
                 statement.executeQuery().use { result ->

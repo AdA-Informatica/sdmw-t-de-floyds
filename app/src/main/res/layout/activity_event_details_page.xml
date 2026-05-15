@@ -185,7 +185,34 @@
             <LinearLayout
                     android:orientation="horizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingVertical="12dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/event_details_manage_event_exercises_button_background"
+                    android:id="@+id/ll_event_details_attendance_button"
+                    android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_marginEnd="10dp"
+                    app:srcCompat="@drawable/user_check"
+                    app:tint="#248F63" />
+
+                <TextView
+                        android:text="@string/event_details_presence_overview_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#248F63"
+                        android:fontFamily="@font/inter_medium"
+                        android:textSize="16sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:gravity="center"
                     android:paddingVertical="12dp"
                     android:layout_marginBottom="10dp"
@@ -211,7 +238,7 @@
             <LinearLayout
                     android:orientation="horizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:id="@+id/ll_event_details_event_register_button"
                     android:background="@drawable/event_details_register_button_background"
                     android:gravity="center"

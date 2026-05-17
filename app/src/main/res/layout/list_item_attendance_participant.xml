@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="4dp"
+    android:paddingVertical="14dp">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:cardCornerRadius="20dp"
+        android:backgroundTint="#1A2E25"
+        android:layout_marginEnd="14dp">
+
+        <TextView
+            android:id="@+id/tv_event_presence_item_avatar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="J"
+            android:textColor="#248F63"
+            android:fontFamily="@font/inter_medium"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/tv_event_presence_item_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Naam"
+        android:textColor="#fff"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tv_event_presence_item_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/event_presence_label_absent"
+        android:textColor="#DE1616"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="13sp"
+        android:layout_marginEnd="12dp" />
+
+    <CheckBox
+        android:id="@+id/cb_event_presence_item_present"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:checked="false"
+        android:buttonTint="#248F63"
+        android:scaleX="1.1"
+        android:scaleY="1.1" />
+
+</LinearLayout>

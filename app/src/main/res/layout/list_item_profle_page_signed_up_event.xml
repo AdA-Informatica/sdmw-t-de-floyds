@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/list_item_profile_page_signed_up_event_background"
+        android:padding="15dp"
+        android:layout_marginBottom="20dp">
+
+    <TextView
+            android:text="@string/profile_page_list_item_signed_up_event_title_placeholder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/tv_list_item_profile_page_signed_up_event_title"
+            android:textColor="#fff"
+            android:fontFamily="@font/inter_medium" />
+
+    <TextView
+            android:text="@string/profile_page_list_item_signed_up_event_location_placeholder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/tv_list_item_profile_page_signed_up_event_location"
+            android:textColor="#949494"
+            android:fontFamily="@font/inter_medium" />
+</LinearLayout>

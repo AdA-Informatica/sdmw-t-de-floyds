@@ -1,3 +1,142 @@
 <resources>
+
+    <!-- Navigation menu -->
+    <string name="navigation_menu_item_home">Informatie</string>
+    <string name="navigation_menu_item_events">Evenementen</string>
+    <string name="navigation_menu_item_profile">Profiel</string>
+
+    <!-- Registration page -->
     <string name="app_name">SDMW</string>
+    <string name="register_page_heading_header">Account aanmaken</string>
+    <string name="register_page_heading_subheading">Word onderdeel van de community</string>
+    <string name="register_page_form_name_label">Naam</string>
+    <string name="register_page_form_name_hint">Je naam</string>
+    <string name="register_page_form_username_label">Gebruikersnaam</string>
+    <string name="register_page_form_username_hint">Je gebruikersnaam</string>
+    <string name="register_page_form_password_label">Wachtwoord</string>
+    <string name="register_page_form_password_hint">••••••••••••</string>
+    <string name="register_page_form_submit_button">Account aanmaken</string>
+    <string name="register_page_form_login_redirect_first_part">Heb je al een account?</string>
+    <string name="register_page_form_login_redirect_second_part">Inloggen</string>
+    <string name="register_page_form_error_empty_field_message">*Dit veld is verplicht*</string>
+    <string name="register_page_form_error_taken_username_message">*Deze gebruikersnaam is in gebruik*</string>
+    <string name="register_page_form_error_invalid_password_message">*Wachtwoord moet minimaal 8 tekens bevatten*</string>
+
+    <!-- Login page -->
+    <string name="login_page_heading_header">Welkom terug</string>
+    <string name="login_page_heading_subheading">Log in op je account</string>
+    <string name="login_page_form_username_label">Gebruikersnaam</string>
+    <string name="login_page_form_username_hint">Je gebruikersnaam</string>
+    <string name="login_page_form_password_label">Wachtwoord</string>
+    <string name="login_page_form_password_hint">••••••••••••</string>
+    <string name="login_page_form_submit_button">Inloggen</string>
+    <string name="login_page_form_register_redirect_first_part">Nog geen account?</string>
+    <string name="login_page_form_register_redirect_second_part">Account aanmaken</string>
+    <string name="login_page_form_error_empty_field_message">*Dit veld is verplicht*</string>
+    <string name="login_page_form_error_incorrect_login">*Ongeldige inloggegevens*</string>
+
+    <!-- SDMW Information page -->
+    <string name="home_page_hero_title">Sport en Defensie\nMaken Weerbaar</string>
+    <string name="home_page_hero_description">Sport en Defensie Maken Weerbaar versterkt de fysieke, mentale en maatschappelijke weerbaarheid van jongeren.</string>
+    <string name="home_page_events_title">Events in jouw buurt:</string>
+    <string name="home_page_events_description">Bekijk het eventoverzicht en filter op jouw gemeente om te zien welke activiteiten er bij jou in de buurt zijn.</string>
+    <string name="home_page_events_button">Zie overzicht</string>
+    <string name="events_fragment_placeholder">Evenementenoverzicht</string>
+    <string name="profile_fragment_placeholder">Profielpagina</string>
+
+    <!-- Create event page -->
+    <string name="create_event_page_heading_header">Event aanmaken</string>
+    <string name="create_event_page_form_name_label">Naam</string>
+    <string name="create_event_page_form_name_hint">Naam van het event</string>
+    <string name="create_event_page_form_date_label">Datum</string>
+    <string name="create_event_page_form_date_hint">Selecteer een datum</string>
+    <string name="create_event_page_form_location_label">Locatie</string>
+    <string name="create_event_page_form_location_hint">Bijv. Sporthal De Buitelstee</string>
+    <string name="create_event_page_form_commune_label">Gemeente</string>
+    <string name="create_event_page_form_commune_hint">Selecteer een gemeente</string>
+    <string name="create_event_page_form_type_label">Type</string>
+    <string name="create_event_page_form_type_hint">Selecteer een type</string>
+    <string name="create_event_page_form_description_label">Beschrijving</string>
+    <string name="create_event_page_form_description_hint">Beschrijving van het event</string>
+    <string name="create_event_page_form_submit_button">Event aanmaken</string>
+    <string name="create_event_page_form_cancel_first_part">Toch niet?</string>
+    <string name="create_event_page_form_cancel_second_part">Annuleren</string>
+    <string name="create_event_page_form_error_empty_field_message">*Dit veld is verplicht*</string>
+
+    <!-- Edit event page -->
+    <string name="edit_event_page_heading_header">Event bewerken</string>
+    <string name="edit_event_page_form_submit_button">Event opslaan</string>
+
+    <!-- Events page -->
+    <string name="events_page_heading_header">Events</string>
+    <string name="events_page_heading_subheading">Ontdek events bij jou in de buurt</string>
+    <string name="events_page_search_hint">Zoek op titel of gemeente…</string>
+
+    <!-- Events filter -->
+    <string name="events_filter_type_label">Type</string>
+    <string name="event_type_gastles">Gastles</string>
+    <string name="event_type_beleef_dag">Beleef dag</string>
+    <string name="event_type_mdt_missie">MDT Missie</string>
+    <string name="event_type_sociale_missie">Sociale Missie</string>
+    <string name="events_filter_date_label">Datum</string>
+    <string name="events_filter_date_from_hint">Van datum</string>
+    <string name="events_filter_date_to_hint">Tot datum</string>
+
+    <!-- Event details page -->
+    <string name="event_details_back_button">Terug</string>
+    <string name="event_details_information_event_name">Evenementnaam</string>
+    <string name="event_details_information_tag_date">Datum</string>
+    <string name="event_details_information_tag_location">Locatie</string>
+    <string name="event_details_information_description">Beschrijving</string>
+    <string name="event_details_timetable_heading">Programma</string>
+    <string name="event_details_list_item_event_exercise_name_placeholder">Opening en kennismaking</string>
+    <string name="event_details_list_item_event_exercise_time_placeholder">10:00</string>
+    <string name="event_details_event_exercises_list_no_event_exercises">Er zijn nog geen programma onderdelen beschikbaar. Kom later terug!</string>
+    <string name="event_details_event_register_button">Inschrijven</string>
+    <string name="event_details_event_register_button_registered">Ingeschreven</string>
+    <string name="event_details_event_manage_event_exercises_button">Onderdelen beheren</string>
+    <string name="event_details_presence_overview_button">Aanwezigheid beheren</string>
+
+    <!-- Event exercises details page -->
+    <string name="event_exercise_details_back_button">Terug</string>
+    <string name="event_exercise_details_heading">Onderdelen beheren</string>
+    <string name="event_exercise_details_heading_event_placeholder">Sportdag voor jongeren</string>
+    <string name="event_exercise_details_form_heading">Nieuw onderdeel</string>
+    <string name="event_exercise_details_form_time_hint">Tijd (bv: 14:00)</string>
+    <string name="event_exercise_details_form_title_hint">Titel onderdeel</string>
+    <string name="event_exercise_details_form_submit_button">Toevoegen</string>
+    <string name="event_exercise_details_form_empty_field_error">*Dit veld is verplicht*</string>
+    <string name="event_exercise_details_form_time_format_field_error">*Geen geldig tijd formaat*</string>
+    <string name="event_exercise_details_exercises_list_heading">Huidige onderdelen</string>
+    <string name="event_exercise_details_exercises_list_heading_with_count">Huidige onderdelen (%1$d)</string>
+    <string name="event_exercise_details_exercises_list_no_exercises">Er zijn nog geen onderdelen.</string>
+
+    <!-- Profile page -->
+    <string name="profile_page_heading_header">Profiel</string>
+    <string name="profile_page_account_container_account_name">John Doe</string>
+    <string name="profile_page_account_container_account_role">Jongere</string>
+    <string name="profile_page_badges_heading">Badges</string>
+    <string name="profile_page_badges_no_badges">Je hebt nog geen badges!</string>
+    <string name="profile_page_list_item_badge_name_placeholder">Badge Lorem Ipsum</string>
+    <string name="profile_page_list_item_signed_up_event_title_placeholder">Urban Skills Workshop</string>
+    <string name="profile_page_list_item_signed_up_event_location_placeholder">Roosendaal</string>
+    <string name="profile_page_signed_up_events_header">Ingeschreven events</string>
+    <string name="profile_page_signed_up_events_no_event">Je hebt je nog nergens voor ingeschreven!</string>
+
+    <!-- Event attendance page -->
+    <string name="event_presence_page_subheading">Zet deelnemers op aanwezig of afwezig</string>
+    <string name="event_presence_label_present">Aanwezig</string>
+    <string name="event_presence_label_absent">Afwezig</string>
+    <string name="event_presence_no_participants">Er zijn nog geen deelnemers aangemeld voor dit event.</string>
+    <string name="event_presence_save_button">Aanwezigheid opslaan</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_delete_event_title">Event verwijderen</string>
+    <string name="dialog_delete_event_message">Weet je zeker dat je \'%1$s\' wilt verwijderen?</string>
+    <string name="dialog_delete_event_positive">Verwijderen</string>
+    <string name="dialog_delete_event_negative">Annuleren</string>
+    <string name="dialog_filter_title">Filteren</string>
+    <string name="dialog_filter_positive">Toepassen</string>
+    <string name="dialog_filter_negative">Reset</string>
+
 </resources>
